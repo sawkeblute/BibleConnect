@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111217" />
+    <meta
+      name="description"
+      content="BibleConnect — a calm space to read, study, and grow."
+    />
+    <title>BibleConnect — Read, reflect, grow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#home" aria-label="BibleConnect home">
+          <span class="brand-mark"
+            ><svg viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                d="M16 4v24M8 12h16M6 7c4-2 7-1 10 1 3-2 6-3 10-1v17c-4-2-7-1-10 1-3-2-6-3-10-1V7Z"
+              /></svg
+          ></span>
+          <span class="brand-copy"
+            ><strong>BibleConnect</strong
+            ><small>READ · REFLECT · GROW</small></span
+          >
+        </a>
+        <div class="nav-label">YOUR SPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#home" data-view="home"
+            ><span class="nav-icon">⌂</span><span>Home</span></a
+          >
+          <a class="nav-item" href="#read" data-view="read"
+            ><span class="nav-icon">▤</span><span>Read the Bible</span
+            ><span class="nav-chevron">↗</span></a
+          >
+          <a class="nav-item" href="#timeline" data-view="timeline"
+            ><span class="nav-icon">↝</span><span>Bible timeline</span></a
+          >
+          <a class="nav-item" href="#discover" data-view="discover"
+            ><span class="nav-icon">⌕</span><span>Discover</span></a
+          >
+          <a class="nav-item" href="#saved" data-view="saved"
+            ><span class="nav-icon">♡</span><span>Saved verses</span
+            ><span class="count-pill" id="saved-count">3</span></a
+          >
+          <a class="nav-item" href="#quiz" data-view="quiz"
+            ><span class="nav-icon">✳</span><span>Quizzes</span></a
+          >
+          <a class="nav-item" href="#progress" data-view="progress"
+            ><span class="nav-icon">◷</span><span>My progress</span></a
+          >
+        </nav>
+        <div class="nav-label learn-label">LEARN</div>
+        <nav class="main-nav" aria-label="Learning navigation">
+          <a class="nav-item" href="#study" data-view="study"
+            ><span class="nav-icon">▧</span><span>Study plans</span></a
+          >
+          <a class="nav-item" href="#notes" data-view="notes"
+            ><span class="nav-icon">✎</span><span>My notes</span></a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="streak-card">
+            <div class="streak-top">
+              <span class="flame">✦</span
+              ><span class="streak-days">7 DAY STREAK</span
+              ><span class="streak-dots">•••••••</span>
+            </div>
+            <p>Small moments with<br />the Word add up.</p>
+            <a href="#progress" data-view="progress"
+              >Keep your rhythm <span>→</span></a
+            >
+          </div>
+          <div class="profile">
+            <div class="avatar">SB</div>
+            <div class="profile-text">
+              <strong>Saw Ke Blute</strong><span>Free account</span>
+            </div>
+            <button class="icon-btn profile-more" aria-label="Profile options">
+              ···
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button
+            class="icon-btn menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation"
+          >
+            ☰
+          </button>
+          <div class="breadcrumb">
+            <span>My space</span><span class="crumb-divider">/</span
+            ><strong id="crumb-current">Home</strong>
+          </div>
+          <div class="top-actions">
+            <button class="search-trigger" id="search-open">
+              <span>⌕</span> <span>Search anything</span><kbd>⌘ K</kbd>
+            </button>
+            <button
+              class="icon-btn theme-toggle"
+              id="theme-toggle"
+              aria-label="Switch to light mode"
+              title="Switch theme"
+            >
+              <span class="theme-icon">☼</span>
+            </button>
+            <button
+              class="icon-btn notification-btn"
+              aria-label="Notifications"
+            >
+              <span>♧</span><i></i>
+            </button>
+            <div class="top-avatar">SB</div>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="view active" id="view-home" data-title="Home">
+            <div class="welcome-row">
+              <div>
+                <div class="eyebrow">
+                  <span class="eyebrow-line"></span>
+                  <span id="today-date">TODAY</span>
+                </div>
+                <h1>A little space to <em>grow.</em></h1>
+                <p class="welcome-copy">
+                  Good morning, Saw Ke Blute. Let’s make room for what matters today.
+                </p>
+              </div>
+              <button class="outline-btn" data-action="continue-reading">
+                Continue reading <span>→</span>
+              </button>
+            </div>
+            <div class="hero-card">
+              <div class="hero-content">
+                <span class="today-chip"><span>✦</span> TODAY’S READING</span>
+                <h2>Be still, and<br />know that I am God.</h2>
+                <p class="hero-reference">Psalm 46:10 <span>·</span> WEBP</p>
+                <div class="hero-actions">
+                  <button class="primary-btn" data-action="continue-reading">
+                    Read today’s passage <span>→</span></button
+                  ><button class="round-play" aria-label="Listen to passage">
+                    ▶</button
+                  ><span class="audio-label">Listen · 2 min</span>
+                </div>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="art-orbit orbit-one"></div>
+                <div class="art-orbit orbit-two"></div>
+                <img src="assets/quiet-morning.svg" alt="" />
+              </div>
+              <div class="hero-caption">
+                A MOMENT OF STILLNESS <span>01 / 07</span>
+              </div>
+            </div>
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div>
+                <h2>Your journey</h2>
+              </div>
+              <button class="text-link" data-view="progress">
+                View progress <span>→</span>
+              </button>
+            </div>
+            <div class="journey-grid">
+              <article class="journey-card continue-card">
+                <div class="card-topline">
+                  <span class="mini-icon book-icon">▤</span
+                  ><span class="card-kicker">CONTINUE READING</span
+                  ><button class="dots-btn" aria-label="More options">
+                    ···
+                  </button>
+                </div>
+                <h3>John <span>·</span> Chapter 3</h3>
+                <p>“For God so loved the world...”</p>
+                <div class="progress-track">
+                  <span style="width: 64%"></span>
+                </div>
+                <div class="card-meta">
+                  <span>Verse 16 of 21</span><span>64%</span>
+                </div>
+                <button
+                  class="card-click"
+                  data-action="continue-reading"
+                  aria-label="Continue reading John chapter 3"
+                ></button>
+              </article>
+              <article class="journey-card quiz-card">
+                <div class="card-topline">
+                  <span class="mini-icon quiz-icon">✳</span
+                  ><span class="card-kicker">DAILY QUIZ</span
+                  ><span class="difficulty">5 QUESTIONS</span>
+                </div>
+                <h3>Stories of <em>faith</em></h3>
+                <p>How well do you know the people who trusted the journey?</p>
+                <div class="quiz-bottom">
+                  <span class="quiz-time">◷ &nbsp;3 min</span
+                  ><button
+                    class="circle-arrow"
+                    data-view="quiz"
+                    aria-label="Start quiz"
+                  >
+                    ↗
+                  </button>
+                </div>
+              </article>
+              <article class="journey-card plan-card">
+                <div class="card-topline">
+                  <span class="mini-icon plan-icon">✳</span
+                  ><span class="card-kicker">YOUR STUDY PLAN</span
+                  ><span class="plan-week">WEEK 2 / 4</span>
+                </div>
+                <h3>Finding <em>peace</em></h3>
+                <p>Gentle reminders for the busy days.</p>
+                <div class="plan-footer">
+                  <div class="tiny-avatars"><span>J</span><span>+12</span></div>
+                  <span>3 of 5 days this week</span
+                  ><button
+                    class="circle-arrow"
+                    data-view="study"
+                    aria-label="Open study plan"
+                  >
+                    ↗
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="lower-grid">
+              <section class="verse-card">
+                <div class="section-heading compact">
+                  <div>
+                    <div class="eyebrow">A VERSE TO CARRY</div>
+                    <h2>For the moments in between.</h2>
+                  </div>
+                  <button
+                    class="icon-btn save-verse"
+                    data-save="Philippians 4:6"
+                    aria-label="Save verse"
+                  >
+                    ♡
+                  </button>
+                </div>
+                <blockquote>
+                  “In nothing be anxious, but in everything, by prayer and
+                  petition with thanksgiving, let your requests be made known
+                  to God.”
+                </blockquote>
+                <div class="verse-foot">
+                  <span>PHILIPPIANS 4:6 <i>·</i> WEBP</span
+                  ><button class="text-link" data-action="copy-verse">
+                    Copy verse &nbsp;↗
+                  </button>
+                </div>
+              </section>
+              <section class="activity-card">
+                <div class="activity-heading">
+                  <div>
+                    <div class="eyebrow">YOUR WEEK</div>
+                    <h2>Showing up matters.</h2>
+                  </div>
+                  <button class="select-quiet" id="activity-period">
+                    This week⌄
+                  </button>
+                </div>
+                <div class="activity-chart">
+                  <div class="chart-labels">
+                    <span>60m</span><span>40m</span><span>20m</span
+                    ><span>0</span>
+                  </div>
+                  <div class="chart-plot">
+                    <div class="chart-gridlines">
+                      <i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="bars">
+                      <div class="bar-col">
+                        <i style="height: 42%"></i><span>M</span>
+                      </div>
+                      <div class="bar-col">
+                        <i style="height: 73%"></i><span>T</span>
+                      </div>
+                      <div class="bar-col">
+                        <i style="height: 55%"></i><span>W</span>
+                      </div>
+                      <div class="bar-col">
+                        <i style="height: 92%"></i><span>T</span>
+                      </div>
+                      <div class="bar-col today">
+                        <i style="height: 36%"></i><span>F</span>
+                      </div>
+                      <div class="bar-col">
+                        <i style="height: 10%"></i><span>S</span>
+                      </div>
+                      <div class="bar-col">
+                        <i style="height: 10%"></i><span>S</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="activity-foot">
+                  <span><b>2h 24m</b> of reading this week</span
+                  ><span class="activity-up">↑ 18%</span>
+                </div>
+              </section>
+            </div>
+            <footer class="page-footer">
+              <span>Made for quieter moments.</span
+              ><span
+                >“Your word is a lamp for my feet.” &nbsp;
+                <b>PSALM 119:105</b></span
+              >
+            </footer>
+          </section>
+
+          <section class="view" id="view-read" data-title="Read the Bible">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> SCRIPTURE, AT YOUR PACE
+            </div>
+            <div class="reader-header">
+              <div>
+                <h1>Read the <em>Word.</em></h1>
+                <p class="welcome-copy">
+                  Find a familiar passage or discover a new one.
+                </p>
+              </div>
+              <div class="reader-tools">
+                <label class="sr-only" for="translation">Bible translation</label>
+                <select id="translation" aria-label="Bible translation">
+                  <option value="WEBP">WEBP · Protestant</option></select
+                ><button class="outline-btn" id="reader-search">
+                  ⌕ &nbsp; Find a verse
+                </button>
+              </div>
+            </div>
+            <div class="reader-layout">
+              <aside class="book-picker">
+                <div class="picker-title">
+                  OLD TESTAMENT <span>39 BOOKS</span>
+                </div>
+                <div class="book-list" id="old-book-list"></div>
+                <div class="picker-title new-label">
+                  NEW TESTAMENT <span>27 BOOKS</span>
+                </div>
+                <div class="book-list" id="new-book-list"></div>
+              </aside>
+              <article class="reading-pane">
+                <div class="reading-toolbar">
+                  <button class="text-link" id="prev-chapter">
+                    ← Previous
+                  </button>
+                  <div>
+                    <span class="reading-book" id="reading-book">JOHN</span>
+                    <h2>Chapter <span id="chapter-number">3</span></h2>
+                  </div>
+                  <button class="text-link" id="next-chapter">Next →</button>
+                </div>
+                <div class="chapter-selector" id="chapter-selector"></div>
+                <div class="scripture-text" id="scripture-text"></div>
+                <div class="reader-bottom">
+                  <button class="outline-btn" id="prev-chapter-bottom">
+                    ← Previous chapter</button
+                  ><span><span id="chapter-bottom-book">JOHN</span> <b id="chapter-bottom-number">3</b> OF <b id="chapter-bottom-total">21</b></span
+                  ><button class="primary-btn" id="next-chapter-bottom">
+                    Next chapter →
+                  </button>
+                </div>
+                <div class="reader-translation-note">
+                  <span>WEBP · World English Bible Protestant</span>
+                  <a href="https://ebible.org/details.php?id=engwebp" target="_blank" rel="noreferrer">66-book edition · Public domain ↗</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-timeline" data-title="Bible timeline">
+            <div class="eyebrow"><span class="eyebrow-line"></span> ONE STORY · MANY GENERATIONS</div>
+            <div class="timeline-title-row">
+              <div><h1>The story across <em>time.</em></h1><p class="welcome-copy">Travel through the people, places, and turning points of the Bible.</p></div>
+              <button class="outline-btn timeline-guide-button" id="timeline-guide-toggle" aria-expanded="false" aria-controls="timeline-guide">How to use this <span>↗</span></button>
+            </div>
+            <div class="timeline-guide" id="timeline-guide">
+              <span class="guide-mark">i</span><p><b>Think of this as a story map.</b> Events are arranged in the order they appear in the biblical story. Dates are approximate where historians differ; the opening events of Genesis do not have agreed historical dates.</p><button id="timeline-guide-close" aria-label="Close guide">×</button>
+            </div>
+            <div class="timeline-hero">
+              <div class="timeline-hero-copy"><span class="today-chip">A SIMPLE GUIDE THROUGH SCRIPTURE</span><h2>From the first pages<br />to a growing church.</h2><p>Explore 7 eras and 27 milestones. Start anywhere, follow a person, or open the passage for yourself.</p><a href="#timeline-events" class="primary-btn" id="timeline-begin">Explore the timeline <span>↓</span></a></div>
+              <div class="timeline-hero-art" aria-hidden="true"><div class="timeline-sun"></div><div class="timeline-horizon horizon-back"></div><div class="timeline-horizon horizon-front"></div><div class="timeline-path"></div><span class="timeline-star star-a">✦</span><span class="timeline-star star-b">✧</span><span class="timeline-hero-label">A JOURNEY THROUGH THE BIBLE</span></div>
+            </div>
+            <div class="timeline-era-heading"><div><div class="eyebrow">CHOOSE A CHAPTER OF THE STORY</div><h2>Seven eras, one unfolding story.</h2></div><span class="era-count"><b>07</b> ERAS</span></div>
+            <div class="timeline-era-strip" id="timeline-eras" aria-label="Filter timeline by era"></div>
+            <div class="timeline-controls" id="timeline-events">
+              <div><div class="eyebrow">THE TIMELINE</div><h2 id="timeline-results-title">Milestones along the way</h2></div>
+              <div class="timeline-filters"><label class="timeline-search"><span>⌕</span><input id="timeline-search" type="search" placeholder="Find a person, place, or event"/><kbd>⌕</kbd></label><label class="filter-select-label"><span class="sr-only">Filter events by Bible section</span><select id="timeline-testament"><option value="all">All books</option><option value="old">Old Testament</option><option value="new">New Testament</option></select></label></div>
+            </div>
+            <div class="timeline-active-filter" id="timeline-active-filter" hidden><span id="timeline-filter-name"></span><button id="timeline-clear-filter">Clear filter ×</button></div>
+            <div class="timeline-list" id="timeline-list" aria-live="polite"></div>
+            <div class="timeline-empty" id="timeline-empty" hidden><span>⌕</span><h3>No moments found.</h3><p>Try a different name, place, or era.</p><button class="text-link" id="timeline-reset">Show the whole story →</button></div>
+            <div class="timeline-footnote"><span class="footnote-icon">✳</span><p><b>About the dates</b><br/>Dates and chronologies in the ancient world can be debated. This overview uses approximate ranges for historical settings and story order for events without established dates.</p><a href="https://www.metmuseum.org/toah/" target="_blank" rel="noreferrer">Explore ancient Near Eastern history ↗</a></div>
+          </section>
+
+          <section class="view" id="view-discover" data-title="Discover">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> FIND YOUR NEXT MOMENT
+            </div>
+            <h1>Explore the <em>Word.</em></h1>
+            <p class="welcome-copy">
+              Search scripture by reference, phrase, or feeling.
+            </p>
+            <div class="discover-search">
+              <span>⌕</span
+              ><input
+                id="main-search"
+                placeholder="Try “peace”, “John 3:16”, or “when I feel anxious”"
+              /><button id="main-search-btn">Search <span>→</span></button>
+            </div>
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow">CURATED FOR YOU</div>
+                <h2>Where would you like to begin?</h2>
+              </div>
+            </div>
+            <div class="discover-grid">
+              <button class="discover-tile" data-topic="peace">
+                <span class="tile-symbol">☼</span
+                ><span class="tile-title">Finding peace</span
+                ><span class="tile-caption">When life feels loud</span
+                ><span class="tile-arrow">↗</span></button
+              ><button class="discover-tile" data-topic="hope">
+                <span class="tile-symbol">✧</span
+                ><span class="tile-title">A little more hope</span
+                ><span class="tile-caption">For the days ahead</span
+                ><span class="tile-arrow">↗</span></button
+              ><button class="discover-tile" data-topic="gratitude">
+                <span class="tile-symbol">❋</span
+                ><span class="tile-title">Practice gratitude</span
+                ><span class="tile-caption">Notice the good</span
+                ><span class="tile-arrow">↗</span></button
+              ><button class="discover-tile" data-topic="courage">
+                <span class="tile-symbol">⌁</span
+                ><span class="tile-title">Finding courage</span
+                ><span class="tile-caption">Take the next step</span
+                ><span class="tile-arrow">↗</span>
+              </button>
+            </div>
+            <div class="search-results" id="search-results">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow">POPULAR PASSAGES</div>
+                  <h2>Words worth returning to.</h2>
+                </div>
+              </div>
+              <div class="result-list">
+                <button
+                  class="result-row"
+                  data-book="Psalms"
+                  data-chapter="23"
+                  data-topics="peace,hope,courage"
+                >
+                  <span class="result-ref">PSALM 23:1–4</span
+                  ><span class="result-text"
+                    >“The LORD is my shepherd; I shall lack nothing.”</span
+                  ><span class="result-arrow">↗</span></button
+                ><button
+                  class="result-row"
+                  data-book="John"
+                  data-chapter="3"
+                  data-topics="love,hope,faith"
+                >
+                  <span class="result-ref">JOHN 3:16</span
+                  ><span class="result-text"
+                    >“For God so loved the world, that he gave his only born Son...”</span
+                  ><span class="result-arrow">↗</span></button
+                ><button
+                  class="result-row"
+                  data-book="Proverbs"
+                  data-chapter="3"
+                  data-topics="trust,courage,faith"
+                >
+                  <span class="result-ref">PROVERBS 3:5–6</span
+                  ><span class="result-text"
+                    >“Trust in the LORD with all your heart, and don’t lean on your own understanding.”</span
+                  ><span class="result-arrow">↗</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-saved" data-title="Saved verses">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> YOUR PERSONAL COLLECTION
+            </div>
+            <h1>Words to <em>keep.</em></h1>
+            <p class="welcome-copy">The verses you’ve saved along the way.</p>
+            <div class="saved-toolbar">
+              <span id="saved-total">3 verses saved</span
+              ><button class="select-quiet">Recently added⌄</button>
+            </div>
+            <div class="saved-list" id="saved-list"></div>
+          </section>
+
+          <section class="view" id="view-quiz" data-title="Quizzes">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> A MOMENT TO REMEMBER
+            </div>
+            <h1>Let it <em>stay with you.</em></h1>
+            <p class="welcome-copy">A little practice can open up a lot.</p>
+            <div class="quiz-feature">
+              <div class="quiz-feature-copy">
+                <span class="today-chip">✦ &nbsp;TODAY’S QUIZ</span>
+                <h2>Stories of<br /><em>faith.</em></h2>
+                <p>
+                  From a shepherd boy to a reluctant prophet, explore the people
+                  who trusted God one step at a time.
+                </p>
+                <div class="quiz-feature-meta">
+                  <span>5 questions</span><span>◷ &nbsp;3 minutes</span
+                  ><span>✧ &nbsp;Easy</span>
+                </div>
+                <button class="primary-btn" id="start-quiz">
+                  Begin this quiz <span>→</span>
+                </button>
+              </div>
+              <div class="quiz-feature-art">
+                <img
+                  src="assets/faith-journey.svg"
+                  alt="An abstract illustration of a path through a quiet landscape"
+                />
+              </div>
+            </div>
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow">KEEP EXPLORING</div>
+                <h2>More ways to learn</h2>
+              </div>
+            </div>
+            <div class="quiz-list">
+              <button class="quiz-list-item">
+                <span class="quiz-list-icon">✧</span
+                ><span
+                  ><b>Women of courage</b
+                  ><small>Esther, Ruth, Deborah and more</small></span
+                ><span class="quiz-list-meta">8 questions · Medium</span
+                ><span>↗</span></button
+              ><button class="quiz-list-item">
+                <span class="quiz-list-icon">☼</span
+                ><span
+                  ><b>Parables of Jesus</b
+                  ><small>Stories with a deeper meaning</small></span
+                ><span class="quiz-list-meta">6 questions · Easy</span
+                ><span>↗</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="view" id="view-progress" data-title="My progress">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> STEADY GROWTH, YOUR WAY
+            </div>
+            <h1>Look how far you’ve <em>come.</em></h1>
+            <p class="welcome-copy">Every small moment is part of the story.</p>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-label">READING STREAK</span
+                ><b>7 <small>days</small></b
+                ><span class="stat-note">Personal best: 12 days</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">TIME IN THE WORD</span
+                ><b>12.4 <small>hrs</small></b
+                ><span class="stat-note">This month</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">CHAPTERS READ</span><b>38</b
+                ><span class="stat-note">Across 9 books</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">QUIZ SCORE</span
+                ><b>86<small>%</small></b
+                ><span class="stat-note">You’re finding your rhythm</span>
+              </div>
+            </div>
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow">YOUR READING RHYTHM</div>
+                <h2>Consistency over everything.</h2>
+              </div>
+              <button class="select-quiet">Last 30 days⌄</button>
+            </div>
+            <div class="rhythm-card">
+              <div class="rhythm-head">
+                <span>Reading activity</span
+                ><span class="rhythm-legend"><i></i> Minutes read</span>
+              </div>
+              <div class="heatmap" id="heatmap"></div>
+              <div class="heatmap-foot">
+                <span>Less</span><i></i><i></i><i></i><i></i><span>More</span>
+              </div>
+            </div>
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow">RECENT MILESTONES</div>
+                <h2>Moments worth celebrating.</h2>
+              </div>
+            </div>
+            <div class="milestone-row">
+              <span class="milestone-icon">✦</span
+              ><span
+                ><b>One week of showing up</b
+                ><small>Reading streak · Oct 20, 2024</small></span
+              ><span class="milestone-badge">JUST NOW</span>
+            </div>
+          </section>
+
+          <section class="view" id="view-study" data-title="Study plans">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> GROW AT YOUR OWN PACE
+            </div>
+            <h1>A path for <em>this season.</em></h1>
+            <p class="welcome-copy">
+              Thoughtful reading plans for the things on your heart.
+            </p>
+            <div class="study-banner">
+              <div>
+                <span class="today-chip">IN PROGRESS · WEEK 2 OF 4</span>
+                <h2>Finding <em>peace.</em></h2>
+                <p>
+                  Gentle reminders for the busy days. Five minutes at a time.
+                </p>
+                <button class="primary-btn" data-action="continue-reading">
+                  Continue today’s reading →
+                </button>
+              </div>
+              <div class="study-progress">
+                <div class="progress-ring">
+                  <span>8<small>/20</small></span>
+                </div>
+                <span>days completed</span>
+              </div>
+            </div>
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow">CHOOSE YOUR NEXT CHAPTER</div>
+                <h2>Plans for real life</h2>
+              </div>
+            </div>
+            <div class="plan-grid">
+              <article class="plan-tile">
+                <span>01 · 7 DAYS</span>
+                <h3>Quiet the noise</h3>
+                <p>Make space for stillness and listen for what matters.</p>
+                <button data-action="start-plan">
+                  Explore plan <span>→</span>
+                </button>
+              </article>
+              <article class="plan-tile">
+                <span>02 · 14 DAYS</span>
+                <h3>Starting again</h3>
+                <p>
+                  Find grace in fresh starts and strength for the next step.
+                </p>
+                <button data-action="start-plan">
+                  Explore plan <span>→</span>
+                </button>
+              </article>
+              <article class="plan-tile">
+                <span>03 · 5 DAYS</span>
+                <h3>Everyday gratitude</h3>
+                <p>Notice the small gifts already around you.</p>
+                <button data-action="start-plan">
+                  Explore plan <span>→</span>
+                </button>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-notes" data-title="My notes">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> YOUR THOUGHTS, YOUR SPACE
+            </div>
+            <h1>Things to <em>remember.</em></h1>
+            <p class="welcome-copy">
+              A quiet place for the words that stay with you.
+            </p>
+            <div class="note-compose">
+              <span>✎</span
+              ><textarea
+                id="note-input"
+                placeholder="What’s on your mind today?"
+              ></textarea
+              ><button class="primary-btn" id="add-note">Save note →</button>
+            </div>
+            <div class="notes-list" id="notes-list"></div>
+          </section>
+
+          <section class="view" id="view-admin" data-title="Admin overview">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> BIBLECONNECT · ADMINISTRATION
+            </div>
+            <h1>Good morning, <em>admin.</em></h1>
+            <p class="welcome-copy">
+              Here’s what’s happening across your learning community.
+            </p>
+            <div class="admin-toolbar">
+              <span class="admin-status"><i></i> SYSTEM HEALTHY</span
+              ><button class="primary-btn" data-action="admin-create">
+                ＋ &nbsp;Add new content
+              </button>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-label">TOTAL USERS</span><b>2,486</b
+                ><span class="stat-note">↑ 12% this month</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">ACTIVE THIS WEEK</span><b>1,204</b
+                ><span class="stat-note">48% of all learners</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">QUIZ ATTEMPTS</span><b>8,392</b
+                ><span class="stat-note">Across 14 quizzes</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">CONTENT ITEMS</span><b>327</b
+                ><span class="stat-note">Bible, plans & quizzes</span>
+              </div>
+            </div>
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow">QUICK MANAGEMENT</div>
+                <h2>Keep things in order.</h2>
+              </div>
+            </div>
+            <div class="admin-grid">
+              <button class="admin-tile" data-action="admin-manage">
+                <span>♙</span><b>Manage users</b
+                ><small>Accounts, roles and access</small><i>↗</i></button
+              ><button class="admin-tile" data-action="admin-manage">
+                <span>▤</span><b>Bible content</b
+                ><small>Books, chapters and translations</small><i>↗</i></button
+              ><button class="admin-tile" data-action="admin-manage">
+                <span>✳</span><b>Quizzes & questions</b
+                ><small>Learning checks and results</small><i>↗</i></button
+              ><button class="admin-tile" data-action="admin-manage">
+                <span>▧</span><b>Learning materials</b
+                ><small>Plans and study resources</small><i>↗</i>
+              </button>
+            </div>
+            <div class="admin-table">
+              <div class="table-title">
+                <div>
+                  <div class="eyebrow">RECENT ACTIVITY</div>
+                  <h2>Community pulse</h2>
+                </div>
+                <button class="text-link">View report →</button>
+              </div>
+              <div class="table-row table-head">
+                <span>USER</span><span>ACTIVITY</span><span>WHEN</span
+                ><span>STATUS</span>
+              </div>
+              <div class="table-row">
+                <span
+                  ><b>Amelia Carter</b><small>amelia@example.com</small></span
+                ><span>Completed “Finding peace”</span><span>8 min ago</span
+                ><em>Complete</em>
+              </div>
+              <div class="table-row">
+                <span><b>Daniel Kim</b><small>daniel@example.com</small></span
+                ><span>Quiz: Stories of faith</span><span>24 min ago</span
+                ><em>Complete</em>
+              </div>
+              <div class="table-row">
+                <span
+                  ><b>Sofia Williams</b><small>sofia@example.com</small></span
+                ><span>Saved a new verse</span><span>1 hr ago</span
+                ><em>Active</em>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+    <div class="search-overlay" id="search-overlay" aria-hidden="true">
+      <div class="search-dialog">
+        <div class="search-box">
+          <span>⌕</span
+          ><input
+            id="global-search"
+            placeholder="Search scripture, topics, or references..."
+            autocomplete="off"
+          /><kbd>ESC</kbd>
+        </div>
+        <div class="search-suggestions">
+          <span class="suggestion-label">SUGGESTED</span
+          ><button data-query="peace">“Peace” <span>Topic</span></button
+          ><button data-query="John 3:16">
+            “John 3:16” <span>Reference</span></button
+          ><button data-query="hope">“Hope” <span>Topic</span></button>
+        </div>
+        <div class="search-hint">
+          Search across scripture and your saved verses
+        </div>
+      </div>
+    </div>
+    <div class="quiz-modal" id="quiz-modal" aria-hidden="true">
+      <div class="quiz-modal-card">
+        <button class="modal-close" id="quiz-close" aria-label="Close quiz">
+          ×
+        </button>
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span> STORIES OF FAITH ·
+          <span id="quiz-progress">QUESTION 1 OF 5</span>
+        </div>
+        <div id="quiz-content"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
