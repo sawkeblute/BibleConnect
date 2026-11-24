@@ -152,12 +152,12 @@ onMounted(() => {
     <div class="reader-workspace">
       <aside class="book-panel surface" aria-label="Bible books">
         <div class="book-panel-head">
-          <div><strong>Choose a book</strong><span>66 BOOKS IN BIBLE ORDER</span></div>
+          <div class="book-heading"><strong>Choose a book</strong><span>66 books · Bible order</span></div>
           <label class="book-search"><span aria-hidden="true">⌕</span><input v-model="searchQuery" type="search" placeholder="Search books" aria-label="Search Bible books"></label>
         </div>
         <div class="testament-tabs" role="tablist" aria-label="Testament">
-          <button type="button" :class="{ active: activeTestament === 'old' && !searchQuery }" @click="activeTestament = 'old'; searchQuery = ''">Old Testament <span>39</span></button>
-          <button type="button" :class="{ active: activeTestament === 'new' && !searchQuery }" @click="activeTestament = 'new'; searchQuery = ''">New Testament <span>27</span></button>
+          <button type="button" :class="{ active: activeTestament === 'old' && !searchQuery }" @click="activeTestament = 'old'; searchQuery = ''"><span class="tab-name">Old Testament</span><span class="tab-count">39 books</span></button>
+          <button type="button" :class="{ active: activeTestament === 'new' && !searchQuery }" @click="activeTestament = 'new'; searchQuery = ''"><span class="tab-name">New Testament</span><span class="tab-count">27 books</span></button>
         </div>
         <div class="book-list" role="list">
           <button v-for="book in visibleBooks" :key="book.id" type="button" class="book-item" :class="{ selected: book.id === selectedBookId }" :aria-current="book.id === selectedBookId ? 'true' : undefined" @click="selectBook(book.id)">
@@ -205,19 +205,20 @@ onMounted(() => {
 .reader-tools label > span { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
 .reader-tools select { height: 38px; padding: 0 32px 0 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--text); font-size: 14px; }
 .reader-tools .outline-button { height: 38px; }
-.reader-workspace { min-height: 0; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 12px; }
+.reader-workspace { min-height: 0; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 12px; }
 .book-panel, .reading-panel { min-height: 0; overflow: hidden; }
 .book-panel { display: flex; flex-direction: column; }
-.book-panel-head { padding: 15px 13px 11px; border-bottom: 1px solid var(--line); }
-.book-panel-head > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.book-panel-head strong { font: 500 17px var(--serif); }
-.book-panel-head > div span { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .85px; }
-.book-search { height: 38px; display: flex; align-items: center; gap: 8px; margin-top: 9px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); color: var(--muted); }
+.book-panel-head { padding: 15px 14px 13px; border-bottom: 1px solid var(--line); }
+.book-heading { display: grid; gap: 2px; }
+.book-panel-head strong { overflow: hidden; font: 500 18px var(--serif); text-overflow: ellipsis; white-space: nowrap; }
+.book-heading span { overflow: hidden; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .7px; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.book-search { height: 40px; display: flex; align-items: center; gap: 8px; margin-top: 11px; padding: 0 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); color: var(--muted); }
 .book-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 13px; }
 .book-search input::placeholder { color: var(--muted); }
-.testament-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px; border-bottom: 1px solid var(--line); }
-.testament-tabs button { height: 34px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
-.testament-tabs button span { margin-left: 3px; color: inherit; opacity: .7; }
+.testament-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); }
+.testament-tabs button { min-width: 0; height: 48px; display: grid; place-content: center; gap: 1px; padding: 0 6px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-weight: 600; }
+.tab-name { overflow: hidden; font-size: 13px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.tab-count { color: inherit; font-size: 11px; line-height: 1.2; opacity: .72; white-space: nowrap; }
 .testament-tabs button:hover { background: var(--surface-2); color: var(--text); }
 .testament-tabs button.active { background: var(--accent-soft); color: var(--accent); }
 .book-list { min-height: 0; flex: 1; overflow-y: auto; padding: 6px 7px 10px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--surface-3) transparent; }
@@ -268,7 +269,7 @@ onMounted(() => {
 .reader-footer span:nth-child(2) { margin-left: auto; }
 .reader-footer a { color: var(--accent); }
 @keyframes pulse { 50% { opacity: .45; transform: scale(.8); } }
-@media (max-width: 980px) { .reader-page { width: calc(100% - 36px); } .reader-workspace { grid-template-columns: 230px minmax(0, 1fr); } .verse-scroll { padding-inline: 25px; } }
+@media (max-width: 980px) { .reader-page { width: calc(100% - 36px); } .reader-workspace { grid-template-columns: 250px minmax(0, 1fr); } .verse-scroll { padding-inline: 25px; } }
 @media (max-width: 850px) { .reader-page { height: calc(100dvh - 68px - 68px); padding-top: 16px; } }
 @media (max-width: 680px) {
   .reader-page { gap: 10px; width: calc(100% - 24px); padding: 12px 0 10px; }
@@ -277,13 +278,14 @@ onMounted(() => {
   .reader-tools select { width: 112px; }
   .reader-tools .outline-button { width: 38px; padding: 0; }
   .reader-tools .outline-button span { display: none; }
-  .reader-workspace { grid-template-columns: 1fr; grid-template-rows: 190px minmax(0, 1fr); gap: 8px; }
-  .book-panel { position: relative; }
-  .book-panel-head { display: flex; align-items: center; gap: 8px; padding: 8px; }
+  .reader-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: 226px minmax(0, 1fr); gap: 8px; }
+  .book-panel-head { display: block; padding: 8px; }
   .book-panel-head > div { display: none; }
-  .book-search { flex: 1; margin: 0; }
-  .testament-tabs { position: absolute; z-index: 1; right: 20px; margin-top: 9px; width: 210px; padding: 0; border: 0; }
-  .book-list { padding-top: 41px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 2px; }
+  .book-search { width: 100%; margin: 0; }
+  .testament-tabs { position: static; width: 100%; margin: 0; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  .testament-tabs button { height: 45px; }
+  .tab-name { overflow: visible; font-size: 12px; text-overflow: clip; }
+  .book-list { padding: 6px 7px 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 2px; }
   .book-item { min-height: 34px; }
   .book-chapters { display: none; }
   .reading-toolbar { min-height: 57px; padding: 6px 11px; }
@@ -297,4 +299,22 @@ onMounted(() => {
   .reader-footer span:nth-child(2) { display: none; }
   .reader-footer a { margin-left: auto; }
 }
+@media (max-width: 430px) {
+  .reader-page { width: calc(100% - 16px); }
+  .reader-intro { gap: 10px; }
+  .reader-intro h1 { font-size: 23px; }
+  .reader-tools { gap: 6px; }
+  .reader-tools select { width: 105px; font-size: 13px; }
+  .reader-workspace { grid-template-rows: 218px minmax(0, 1fr); }
+  .testament-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .book-list { grid-template-columns: 1fr; }
+  .reading-toolbar { grid-template-columns: 34px minmax(0, 1fr) 34px; }
+  .chapter-title h2 { font-size: 18px; }
+  .chapter-control { gap: 5px; }
+  .chapter-control label { gap: 5px; }
+  .chapter-control label > span { display: none; }
+  .verse { grid-template-columns: 25px minmax(0, 1fr) 30px; padding-inline: 2px; font-size: 16px; }
+  .reader-footer { font-size: 11px; }
+}
+@media (max-height: 650px) and (min-width: 681px) { .reader-page { gap: 9px; padding-block: 12px; }.reader-intro h1 { font-size: 27px; }.reading-toolbar { min-height: 60px; }.chapter-control { min-height: 42px; } }
 </style>

@@ -55,4 +55,5 @@ const features = [
 .account-note p { max-width: 680px; margin: 0; color: var(--muted); font-size: 14px; }
 @media (max-width: 1050px) { .story-orbit { right: 58px; transform: scale(.82); } .hero-content { max-width: 62%; } }
 @media (max-width: 650px) { .story-orbit { display: none; } .hero-content { max-width: none; } .account-note { align-items: stretch; flex-direction: column; } }
+@media (max-width: 420px) { .account-note { gap: 17px; padding: 17px; } .account-note > div { align-items: flex-start; } .account-note .outline-button { width: 100%; } }
 </style>

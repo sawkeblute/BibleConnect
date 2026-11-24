@@ -200,4 +200,22 @@ function readerLink(event: TimelineEvent) {
   .event-detail { padding: 18px 16px 0; }
   .event-detail > p { font-size: 17px; }
 }
+@media (max-width: 460px) {
+  .timeline-page { width: calc(100% - 24px); }
+  .timeline-hero { min-height: 0; padding: 24px 18px 92px; }
+  .timeline-hero h1 { font-size: 33px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .filter-bar { align-items: stretch; gap: 8px; padding: 9px; }
+  .testament-filter { flex: 1 1 100%; }
+  .testament-filter select { width: 100%; }
+  .clear-filter { width: 100%; border: 1px solid var(--line); border-radius: 7px; }
+  .result-count { width: 100%; margin: 2px 0 0; text-align: right; }
+  .group-heading h2 { font-size: 21px; }
+  .group-heading p { line-height: 1.5; }
+  .event-summary b { font-size: 19px; }
+  .event-summary p { font-size: 14px; }
+  .event-detail { padding-inline: 14px; }
+  .event-detail > p { font-size: 16px; line-height: 1.75; }
+  .event-detail footer { align-items: flex-start; flex-direction: column; gap: 8px; }
+}
 </style>

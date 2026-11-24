@@ -197,4 +197,18 @@ function readerLink(result: SearchResult) {
   .results-heading { align-items: flex-start; gap: 12px; }
   .results-heading h2 { font-size: 20px; }
 }
+@media (max-width: 430px) {
+  .discover-page { width: calc(100% - 24px); }
+  .discover-hero { padding-top: 24px; }
+  .discover-hero h1 { font-size: 33px; }
+  .discover-hero > p { line-height: 1.65; }
+  .search-meta { flex-wrap: wrap; row-gap: 3px; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .topic-card { min-height: 110px; }
+  .section-heading, .results-heading { align-items: stretch; flex-direction: column; }
+  .results-heading .outline-button { align-self: flex-start; }
+  .passage-row, .result-row { padding-inline: 13px; }
+  .passage-row p, .result-row p { font-size: 15px; }
+  .search-state { min-height: 240px; padding: 24px 16px; }
+}
 </style>
