@@ -115,11 +115,17 @@ export const usePersonalData = () => {
     persist()
   }
 
+  const clearData = () => {
+    if (syncTimer) clearTimeout(syncTimer)
+    data.value = emptyData()
+    if (import.meta.client) localStorage.removeItem(storageKey)
+  }
+
   const syncNow = async () => {
     if (syncTimer) clearTimeout(syncTimer)
     if (import.meta.client) localStorage.setItem(storageKey, JSON.stringify(data.value))
     await $fetch('/api/user-data', { method: 'PUT', body: data.value })
   }
 
-  return { data, initialize, isVerseSaved, toggleSavedVerse, removeSavedVerse, addNote, removeNote, recordQuiz, togglePlanDay, resetPlan, recordReading, replaceData, syncNow }
+  return { data, initialize, isVerseSaved, toggleSavedVerse, removeSavedVerse, addNote, removeNote, recordQuiz, togglePlanDay, resetPlan, recordReading, replaceData, clearData, syncNow }
 }

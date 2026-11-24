@@ -19,11 +19,9 @@ assert.equal(chapterCount, 1189, 'The Protestant canon must contain 1,189 chapte
 assert.ok(verseCount > 31_000, 'The Bible dataset appears incomplete.')
 
 const learning = await readFile(resolve(root, 'app/data/learning.ts'), 'utf8')
-assert.equal((learning.match(/\n    \{ question:/g) || []).length, 50, 'The quiz library must contain 50 questions.')
-assert.equal((learning.match(/difficulty: '(Easy|Medium|Hard)'/g) || []).length, 10, 'The quiz library must contain 10 quizzes.')
 assert.equal((learning.match(/passage: '/g) || []).length, 15, 'The study library must contain 15 plan days.')
 
 const timeline = await readFile(resolve(root, 'app/data/timeline.ts'), 'utf8')
 assert.equal((timeline.match(/    "era":/g) || []).length, 27, 'The timeline must contain 27 events.')
 
-console.log(`Validated 66 books, ${chapterCount.toLocaleString()} chapters, ${verseCount.toLocaleString()} verses, 27 timeline events, and 50 quiz questions.`)
+console.log(`Validated 66 books, ${chapterCount.toLocaleString()} chapters, ${verseCount.toLocaleString()} verses, 27 timeline events, and 15 study-plan readings.`)

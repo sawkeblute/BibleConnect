@@ -23,6 +23,9 @@ const initialChapter = Number.isInteger(requestedChapter) && requestedChapter > 
 const selectedBookId = ref(initialBook.id)
 const selectedChapter = ref(initialChapter)
 const activeTestament = ref<Testament>(initialBook.testament)
+const mobileView = ref<'chooser' | 'passage'>(
+  route.query.book || route.query.chapter || route.query.verse ? 'passage' : 'chooser'
+)
 const selectedBook = computed(() => bibleBooks.find(book => book.id === selectedBookId.value) ?? bibleBooks[0]!)
 
 const chapterItems = computed(() => bookData.value?.chapters[String(selectedChapter.value)] ?? [])
@@ -91,11 +94,18 @@ function selectBook(bookId: string) {
   selectedBookId.value = book.id
   searchQuery.value = ''
   resetVerseScroll()
+  mobileView.value = 'passage'
 }
 
 function selectChapter(event: Event) {
   selectedChapter.value = Number((event.target as HTMLSelectElement).value)
   resetVerseScroll()
+  mobileView.value = 'passage'
+}
+
+function showMobileChooser() {
+  mobileView.value = 'chooser'
+  nextTick(() => window.scrollTo({ top: 0 }))
 }
 
 function moveChapter(direction: -1 | 1) {
@@ -133,6 +143,12 @@ watch([selectedBookId, selectedChapter], () => {
 
 watch(selectedBookId, loadBook)
 
+watch(() => route.fullPath, () => {
+  if (route.query.book || route.query.chapter || route.query.verse) {
+    mobileView.value = 'passage'
+  }
+})
+
 onMounted(() => {
   initializePersonalData()
   loadBook()
@@ -140,7 +156,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="reader-page">
+  <div class="reader-page" :class="{ 'mobile-passage': mobileView === 'passage' }">
     <header class="reader-intro">
       <div><div class="eyebrow">SCRIPTURE · AT YOUR PACE</div><h1>Read the <em>Word.</em></h1></div>
       <div class="reader-tools">
@@ -169,9 +185,8 @@ onMounted(() => {
 
       <article class="reading-panel surface" :aria-busy="status === 'pending'">
         <div class="reading-toolbar">
-          <button type="button" class="chapter-arrow wide-arrow" :disabled="!canGoPrevious" aria-label="Previous chapter" @click="moveChapter(-1)">← <span>Previous</span></button>
+          <button type="button" class="mobile-book-back" aria-label="Choose another Bible book" @click="showMobileChooser">‹</button>
           <div class="chapter-title"><span>{{ selectedBook.testament === 'old' ? 'OLD TESTAMENT' : 'NEW TESTAMENT' }}</span><h2>{{ selectedBook.name }} <em>{{ selectedChapter }}</em></h2></div>
-          <button type="button" class="chapter-arrow wide-arrow" :disabled="!canGoNext" aria-label="Next chapter" @click="moveChapter(1)"><span>Next</span> →</button>
         </div>
         <div class="chapter-control" aria-label="Chapter navigation">
           <button type="button" :disabled="!canGoPrevious" aria-label="Previous chapter" @click="moveChapter(-1)">‹</button>
@@ -230,16 +245,13 @@ onMounted(() => {
 .book-chapters { font-size: 11px; opacity: .75; }
 .no-books { padding: 18px 8px; color: var(--muted); font-size: 13px; text-align: center; }
 .reading-panel { display: flex; flex-direction: column; }
-.reading-toolbar { min-height: 72px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); }
-.chapter-title { text-align: center; }
+.reading-toolbar { min-height: 72px; display: grid; grid-template-columns: 1fr; place-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+.chapter-title { min-width: 0; text-align: center; }
 .chapter-title > span { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
-.chapter-title h2 { margin: 3px 0 0; font: 500 23px var(--serif); }
+.chapter-title h2 { margin: 3px 0 0; font: 500 23px var(--serif); white-space: nowrap; }
 .chapter-title h2 em { margin-left: 4px; color: var(--accent); font-style: italic; }
-.chapter-arrow { border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
-.chapter-arrow:hover:not(:disabled) { color: var(--accent); }
-.chapter-arrow:disabled, .chapter-control button:disabled { cursor: default; opacity: .35; }
-.wide-arrow:first-child { justify-self: start; }
-.wide-arrow:last-child { justify-self: end; }
+.chapter-control button:disabled { cursor: default; opacity: .35; }
+.mobile-book-back { display: none; }
 .chapter-control { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 9px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
 .chapter-control button { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 19px; }
 .chapter-control button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
@@ -279,6 +291,14 @@ onMounted(() => {
   .reader-tools .outline-button { width: 38px; padding: 0; }
   .reader-tools .outline-button span { display: none; }
   .reader-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: 226px minmax(0, 1fr); gap: 8px; }
+  .reader-page:not(.mobile-passage) .reader-workspace { grid-template-rows: minmax(0, 1fr); }
+  .reader-page:not(.mobile-passage) .reading-panel { display: none; }
+  .reader-page.mobile-passage .reader-intro { display: none; }
+  .reader-page.mobile-passage .reader-workspace { grid-template-rows: minmax(0, 1fr); }
+  .reader-page.mobile-passage .book-panel { display: none; }
+  .reader-page.mobile-passage .reading-panel { grid-row: 1; }
+  .mobile-book-back { display: flex; align-items: center; gap: 3px; border: 0; background: transparent; color: var(--accent); font-size: 19px; }
+  .mobile-book-back span { font-size: 12px; font-weight: 700; }
   .book-panel-head { display: block; padding: 8px; }
   .book-panel-head > div { display: none; }
   .book-search { width: 100%; margin: 0; }
@@ -288,9 +308,9 @@ onMounted(() => {
   .book-list { padding: 6px 7px 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 2px; }
   .book-item { min-height: 34px; }
   .book-chapters { display: none; }
-  .reading-toolbar { min-height: 57px; padding: 6px 11px; }
+  .reading-toolbar { min-height: 57px; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 4px; padding: 6px 11px; }
+  .mobile-passage .chapter-title { grid-column: 2; justify-self: center; }
   .chapter-title h2 { font-size: 19px; }
-  .wide-arrow span { display: none; }
   .chapter-control { min-height: 44px; }
   .verse-scroll { padding: 15px 12px 22px; }
   .verse { grid-template-columns: 30px minmax(0, 1fr) 32px; font-size: 17px; line-height: 1.72; }
@@ -308,7 +328,7 @@ onMounted(() => {
   .reader-workspace { grid-template-rows: 218px minmax(0, 1fr); }
   .testament-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .book-list { grid-template-columns: 1fr; }
-  .reading-toolbar { grid-template-columns: 34px minmax(0, 1fr) 34px; }
+  .reading-toolbar { grid-template-columns: 44px minmax(0, 1fr) 44px; }
   .chapter-title h2 { font-size: 18px; }
   .chapter-control { gap: 5px; }
   .chapter-control label { gap: 5px; }

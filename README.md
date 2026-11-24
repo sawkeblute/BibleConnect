@@ -7,7 +7,7 @@ BibleConnect is a production-oriented, guest-first Bible reading web application
 - All 66 Protestant-canon books in order, with 1,189 chapters and more than 31,000 WEBP verses
 - Fixed-panel reader with independent chapter/verse scrolling and direct verse links
 - Full-Bible search and a 27-event interactive timeline
-- 10 whole-Bible quizzes with 50 explained, Scripture-referenced questions
+- Gemini-powered book quizzes grounded only in the bundled WEBP passages
 - Three five-day study plans, notes, saved verses, reading history, and progress
 - Responsive dark/light themes using `#111217`, `#dfe5eb`, and `#ef233c`
 - Optional server-side accounts with scrypt password hashing, HttpOnly sessions, rate limiting, and SQLite persistence
@@ -22,6 +22,17 @@ npm run dev
 ```
 
 Open `http://localhost:3000`. No default user or admin credentials exist; use the account page to create a real user account. Guest access remains available everywhere else.
+
+### Optional Gemini quiz generation
+
+Create a free Gemini API key in Google AI Studio, copy `.env.example` to `.env`, and add the key:
+
+```bash
+GEMINI_API_KEY=your_private_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+The key is read only by Nuxt server routes and must never be committed. Without it, quiz generation is unavailable. Generated questions are grounded in selected chapters from the bundled WEBP text, structurally validated, rate-limited, and cached to conserve free-tier usage.
 
 ## Verify and build
 

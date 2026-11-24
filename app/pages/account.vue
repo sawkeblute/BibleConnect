@@ -12,7 +12,7 @@ const errorMessage = ref('')
 const successMessage = ref('')
 const submitting = ref(false)
 const { user, checked, refresh, login, register, logout } = useAuth()
-const { data, initialize, replaceData, syncNow } = usePersonalData()
+const { data, initialize, replaceData, clearData, syncNow } = usePersonalData()
 
 const mergePersonalData = (local: PersonalData, remote: PersonalData): PersonalData => {
   const unique = <T>(items: T[], key: (item: T) => string) => [...new Map(items.map(item => [key(item), item])).values()]
@@ -51,6 +51,7 @@ const submit = async () => {
 
 const signOut = async () => {
   await logout()
+  clearData()
   successMessage.value = 'Signed out. Your reading tools still work on this device.'
 }
 
