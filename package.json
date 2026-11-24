@@ -1,0 +1,26 @@
+{
+  "name": "bibleconnect-app",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "bible:data": "node scripts/convert-bible-data.mjs",
+    "timeline:data": "node scripts/extract-timeline-data.mjs",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "test": "node scripts/validate-content.mjs && nuxt typecheck",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "nuxt": "^4.6.4",
+    "vue": "^3.5.45",
+    "vue-router": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.3.14"
+  },
+  "overrides": { "minimatch": "11.0.9" }
+}
