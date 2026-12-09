@@ -4,7 +4,7 @@ import { enforceAuthRateLimit } from '../../utils/rate-limit'
 
 export default defineEventHandler(async (event) => {
   enforceAuthRateLimit(event)
-  const user = requireSessionUser(event)
+  const user = await requireSessionUser(event)
   const body = await readBody<{ currentPassword?: string, newPassword?: string }>(event)
   const currentPassword = typeof body?.currentPassword === 'string' ? body.currentPassword : ''
   const newPassword = typeof body?.newPassword === 'string' ? body.newPassword : ''
@@ -19,9 +19,11 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Choose a new password different from your current one.' })
   }
 
-  const database = useDatabase()
-  database.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hashPassword(newPassword), user.id)
-  database.prepare('DELETE FROM sessions WHERE user_id = ?').run(user.id)
-  createSession(event, user.id)
+  const database = await useDatabase()
+  await database.batch([
+    { sql: 'UPDATE users SET password_hash = ? WHERE id = ?', args: [hashPassword(newPassword), user.id] },
+    { sql: 'DELETE FROM sessions WHERE user_id = ?', args: [user.id] }
+  ], 'write')
+  await createSession(event, user.id)
   return { ok: true }
 })

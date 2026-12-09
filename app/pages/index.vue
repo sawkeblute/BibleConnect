@@ -45,8 +45,8 @@ const features = [
 .guest-note { display: inline-block; margin-top: 18px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .3px; }
 .feature-grid { margin-top: 15px; }
 .feature-card { min-height: 160px; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; }
-.feature-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9px; background: var(--accent-soft); color: var(--accent-bright); }
-.feature-icon :deep(svg) { width: 21px; height: 21px; }
+.feature-icon { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent); border-radius: 12px; background: var(--accent-soft); color: var(--accent-bright); }
+.feature-icon :deep(svg) { width: 24px; height: 24px; }
 .feature-label { margin-top: 16px; color: var(--accent-bright); font-size: 11px; font-weight: 800; letter-spacing: 1px; }
 .feature-card h2 { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 0; font: 500 21px/1.3 var(--serif); }
 .feature-card h2 span { color: var(--accent-bright); font: 500 18px var(--sans); }

@@ -54,9 +54,11 @@ npm run preview
 
 ## Persistence and deployment
 
-The database defaults to `.data/bibleconnect.sqlite`. Set `BIBLECONNECT_DB_PATH` to an absolute path on a persistent disk in production. Back up that file regularly. Do not deploy to an ephemeral/serverless filesystem unless you replace the SQLite layer with a managed database.
+For local development, account data uses `.data/bibleconnect.sqlite`. Set `BIBLECONNECT_DB_PATH` to choose another local file. The file is excluded from Git and is never uploaded with a deployment.
 
-Deploy the generated Node server and `.output/public` assets behind HTTPS. The session cookie is automatically marked `Secure` in production. A suitable host must support Node's built-in `node:sqlite` module and persistent storage.
+For Vercel, connect a Turso database to the project and configure `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in the Production environment. The app uses Turso for account, session, and synced personal data when those variables are present. Without them, account endpoints return a configuration error rather than trying to write to Vercel's temporary filesystem. Deploy again after adding the variables.
+
+Existing local accounts and saved progress do not appear in a new Turso database automatically. Create a new account on the deployed site, or migrate local account records separately if preserving the same password and progress is necessary. The session cookie is marked `Secure` in production; deploy behind HTTPS.
 
 ## Admin decision
 

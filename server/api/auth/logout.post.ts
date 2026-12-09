@@ -1,6 +1,6 @@
 import { clearAccountSession } from '../../utils/auth'
 
-export default defineEventHandler((event) => {
-  clearAccountSession(event)
+export default defineEventHandler(async (event) => {
+  await clearAccountSession(event)
   return { ok: true }
 })

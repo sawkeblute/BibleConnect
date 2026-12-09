@@ -3,51 +3,53 @@ defineProps<{ name: string }>()
 </script>
 
 <template>
-  <svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     <g v-if="name === 'brand'">
       <path d="M3.5 5.5c2.8-.9 5.6-.4 8.5 1.6v13c-2.9-2-5.7-2.5-8.5-1.6z" />
       <path d="M20.5 5.5c-2.8-.9-5.6-.4-8.5 1.6v13c2.9-2 5.7-2.5 8.5-1.6z" />
       <path d="M12 7.1v13" />
     </g>
     <g v-else-if="name === 'home'">
-      <path d="m3.5 10.8 8.5-7 8.5 7" />
-      <path d="M5.5 9.5v10.7h13V9.5" />
-      <path d="M9.5 20.2v-6.4h5v6.4" />
+      <path d="M4.5 10.5 12 4l7.5 6.5v8.3a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7Z" fill="currentColor" fill-opacity=".12" stroke="none" />
+      <path d="m2.8 10.6 8.1-7a1.7 1.7 0 0 1 2.2 0l8.1 7M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9" />
+      <path d="M9.4 20.5v-6.7h5.2v6.7" />
     </g>
     <g v-else-if="name === 'book'">
-      <path d="M3.5 5.2c2.8-.8 5.6-.3 8.5 1.6v12.5c-2.9-1.9-5.7-2.4-8.5-1.6z" />
-      <path d="M20.5 5.2c-2.8-.8-5.6-.3-8.5 1.6v12.5c2.9-1.9 5.7-2.4 8.5-1.6z" />
-      <path d="M12 6.8v12.5" />
+      <path d="M3.5 5.2c3.2-.8 6-.2 8.5 1.6v12.5c-2.5-1.8-5.3-2.4-8.5-1.6ZM20.5 5.2c-3.2-.8-6-.2-8.5 1.6v12.5c2.5-1.8 5.3-2.4 8.5-1.6Z" fill="currentColor" fill-opacity=".12" stroke="none" />
+      <path d="M3.5 5.2c3.2-.8 6-.2 8.5 1.6 2.5-1.8 5.3-2.4 8.5-1.6v12.5c-3.2-.8-6-.2-8.5 1.6-2.5-1.8-5.3-2.4-8.5-1.6Z" />
+      <path d="M12 6.8v12.5M6.3 9.4c1.1-.1 2.2.1 3.1.5M14.6 9.9c.9-.4 2-.6 3.1-.5" />
     </g>
     <g v-else-if="name === 'timeline'">
-      <path d="M6 3.5v17" />
-      <circle cx="6" cy="6" r="1.7" />
-      <circle cx="6" cy="12" r="1.7" />
-      <circle cx="6" cy="18" r="1.7" />
-      <path d="M10 6h10M10 12h7M10 18h9" />
+      <path d="M6 3.2v17.6" />
+      <circle cx="6" cy="5.3" r="2" fill="currentColor" stroke="none" />
+      <circle cx="6" cy="12" r="2" fill="currentColor" stroke="none" />
+      <circle cx="6" cy="18.7" r="2" fill="currentColor" stroke="none" />
+      <path d="M11 5.3h9M11 12h6.5M11 18.7h9" />
     </g>
     <g v-else-if="name === 'search'">
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="m15.4 15.4 4.6 4.6" />
+      <circle cx="10.4" cy="10.4" r="6.6" fill="currentColor" fill-opacity=".1" />
+      <path d="m15.3 15.3 5 5" stroke-width="2.4" />
     </g>
     <g v-else-if="name === 'quiz'">
-      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-      <path d="M9.6 9a2.6 2.6 0 1 1 3.3 2.5c-.9.3-.9 1-.9 1.7" />
-      <path d="M12 16.8h.01" />
+      <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.5" fill="currentColor" fill-opacity=".1" />
+      <path d="M9.3 9a2.8 2.8 0 1 1 3.6 2.7c-1 .4-1.1 1.1-1.1 2" />
+      <circle cx="11.8" cy="17.1" r="1" fill="currentColor" stroke="none" />
     </g>
     <g v-else-if="name === 'study'">
-      <rect x="4" y="3.5" width="16" height="17" rx="2.5" />
-      <path d="M8 2.5v3M16 2.5v3M4 8h16" />
-      <path d="m8 14 2.2 2.2L16.5 10" />
+      <rect x="3.5" y="4" width="17" height="16.5" rx="2.5" fill="currentColor" fill-opacity=".1" />
+      <path d="M3.5 9h17M8 2.5v3M16 2.5v3" />
+      <path d="m8 14.3 2.5 2.4 5.6-5.5" stroke-width="2.2" />
     </g>
     <g v-else-if="name === 'notes'">
-      <path d="M5 3.5h10l4 4v13H5z" />
-      <path d="M15 3.5v4h4M8 11h6M8 15h4" />
-      <path d="m14.8 17.7 3.8-3.8 1.5 1.5-3.8 3.8-2 .5z" />
+      <path d="M5 3.5h10l4 4v13H5z" fill="currentColor" fill-opacity=".1" />
+      <path d="M15 3.5v4h4M8 11h7M8 15h4" />
+      <path d="m14.6 17.9 3.5-3.5 1.5 1.5-3.5 3.5-2 .5z" fill="currentColor" fill-opacity=".22" />
     </g>
     <g v-else-if="name === 'progress'">
-      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-      <path d="m4 7 5-4 6 5 5-4" />
+      <rect x="3.5" y="12" width="3.5" height="8" rx=".7" fill="currentColor" fill-opacity=".3" stroke="none" />
+      <rect x="10.2" y="8.5" width="3.5" height="11.5" rx=".7" fill="currentColor" fill-opacity=".45" stroke="none" />
+      <rect x="16.9" y="5" width="3.5" height="15" rx=".7" fill="currentColor" fill-opacity=".65" stroke="none" />
+      <path d="M2.5 20.5h19M4 8.2l5.2-3.6 4 2 5.8-3.1" />
     </g>
     <g v-else-if="name === 'user'">
       <circle cx="12" cy="8" r="4" />
@@ -75,15 +77,10 @@ defineProps<{ name: string }>()
       <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
     </g>
     <g v-else-if="name === 'more'">
-      <circle cx="5" cy="5" r="1.5" />
-      <circle cx="12" cy="5" r="1.5" />
-      <circle cx="19" cy="5" r="1.5" />
-      <circle cx="5" cy="12" r="1.5" />
-      <circle cx="12" cy="12" r="1.5" />
-      <circle cx="19" cy="12" r="1.5" />
-      <circle cx="5" cy="19" r="1.5" />
-      <circle cx="12" cy="19" r="1.5" />
-      <circle cx="19" cy="19" r="1.5" />
+      <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".1" />
+      <circle cx="7.5" cy="12" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="16.5" cy="12" r="1.1" fill="currentColor" stroke="none" />
     </g>
     <g v-else-if="name === 'sun'">
       <circle cx="12" cy="12" r="4" />

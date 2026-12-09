@@ -1,6 +1,6 @@
 import { getSessionUser, publicUser } from '../../utils/auth'
 
-export default defineEventHandler((event) => {
-  const user = getSessionUser(event)
+export default defineEventHandler(async (event) => {
+  const user = await getSessionUser(event)
   return { user: user ? publicUser(user) : null }
 })
