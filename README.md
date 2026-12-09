@@ -1,16 +1,24 @@
 # BibleConnect
 
-BibleConnect is a production-oriented, guest-first Bible reading web application built with Nuxt, Vue, and TypeScript. Reading Scripture, searching, exploring the timeline, using study plans, and taking quizzes never requires an account. An optional account securely syncs personal notes, saved verses, progress, plans, and quiz history.
+BibleConnect is a production-oriented, guest-first Bible reading web application built with Nuxt, Vue, and TypeScript. Reading Scripture, searching, exploring the timeline, using study plans, and taking quizzes never requires an account. An optional account securely syncs personal notes, saved verses, progress, plans, and quiz history. Guest activity stays separate unless the reader chooses to import it when signing in.
 
 ## Included
 
-- All 66 Protestant-canon books in order, with 1,189 chapters and more than 31,000 WEBP verses
-- Fixed-panel reader with independent chapter/verse scrolling and direct verse links
+- All 66 Protestant-canon books in order and 1,189 chapters in three bundled public-domain translations: WEBP, BSB, and ASV
+- Fixed-panel reader with an accessible version dropdown, independent chapter/verse scrolling, and direct verse links
 - Full-Bible search and a 27-event interactive timeline
 - Gemini-powered book quizzes grounded only in the bundled WEBP passages
-- Three five-day study plans, notes, saved verses, reading history, and progress
+- Personal reading schedules, notes, version-aware saved verses, quiz history, and reading progress
 - Responsive dark/light themes using `#111217`, `#dfe5eb`, and `#ef233c`
 - Optional server-side accounts with scrypt password hashing, HttpOnly sessions, rate limiting, and SQLite persistence
+
+## Architecture diagrams
+
+See [Mermaid UML diagrams](docs/UML.md) for use cases, domain classes, reader flow, quiz generation, and component architecture. GitHub renders the diagrams from this Markdown file.
+
+## Bible translations
+
+The reader includes WEBP (World English Bible, Protestant edition), BSB (Berean Standard Bible), and ASV (American Standard Version). The version dropdown keeps the current book and chapter; the choice is remembered on the device. Saved verses retain their version. Discover search and AI quiz generation currently use WEBP. Each translation is stored in 66 book files and fetched as needed. See [translation sources and import instructions](public/data/TRANSLATIONS.md).
 
 ## Local development
 
@@ -42,13 +50,13 @@ npm run build
 npm run preview
 ```
 
-`npm test` validates the Bible, timeline, study-plan, and quiz datasets, then runs TypeScript checks.
+`npm test` validates all three complete Bible datasets and the timeline, then runs TypeScript checks. `npm run build` verifies the production bundle. The diagrams are documentation, not executable code.
 
 ## Persistence and deployment
 
 The database defaults to `.data/bibleconnect.sqlite`. Set `BIBLECONNECT_DB_PATH` to an absolute path on a persistent disk in production. Back up that file regularly. Do not deploy to an ephemeral/serverless filesystem unless you replace the SQLite layer with a managed database.
 
-Deploy the generated Node server from `.output` behind HTTPS. The session cookie is automatically marked `Secure` in production. A suitable host must support Node's built-in `node:sqlite` module and persistent storage.
+Deploy the generated Node server and `.output/public` assets behind HTTPS. The session cookie is automatically marked `Secure` in production. A suitable host must support Node's built-in `node:sqlite` module and persistent storage.
 
 ## Admin decision
 

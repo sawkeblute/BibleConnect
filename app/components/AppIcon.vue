@@ -57,6 +57,34 @@ defineProps<{ name: string }>()
       <path d="M14.5 4H20v16h-5.5" />
       <path d="M11 8.5 14.5 12 11 15.5M14.5 12H4" />
     </g>
+    <g v-else-if="name === 'logout'">
+      <path d="M9.5 4H4v16h5.5" />
+      <path d="M13 8.5 16.5 12 13 15.5M16.5 12H7" />
+    </g>
+    <g v-else-if="name === 'lock'">
+      <rect x="5" y="10" width="14" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </g>
+    <g v-else-if="name === 'eye'">
+      <path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="2.7" />
+    </g>
+    <g v-else-if="name === 'eye-off'">
+      <path d="M3 3l18 18" />
+      <path d="M10.6 5.6A10 10 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a15 15 0 0 1-2.8 3.6M6.2 6.7C3.8 8.4 2.5 12 2.5 12S6 18.5 12 18.5c1.3 0 2.5-.3 3.6-.8" />
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+    </g>
+    <g v-else-if="name === 'more'">
+      <circle cx="5" cy="5" r="1.5" />
+      <circle cx="12" cy="5" r="1.5" />
+      <circle cx="19" cy="5" r="1.5" />
+      <circle cx="5" cy="12" r="1.5" />
+      <circle cx="12" cy="12" r="1.5" />
+      <circle cx="19" cy="12" r="1.5" />
+      <circle cx="5" cy="19" r="1.5" />
+      <circle cx="12" cy="19" r="1.5" />
+      <circle cx="19" cy="19" r="1.5" />
+    </g>
     <g v-else-if="name === 'sun'">
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" />

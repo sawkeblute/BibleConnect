@@ -43,5 +43,11 @@ export const useAuth = () => {
     checked.value = true
   }
 
-  return { user, checked, pending, refresh, login, register, logout }
+  const updateProfile = async (name: string) => {
+    const response = await $fetch<{ user: AccountUser }>('/api/auth/profile', { method: 'PATCH', body: { name } })
+    user.value = response.user
+    return response.user
+  }
+
+  return { user, checked, pending, refresh, login, register, logout, updateProfile }
 }

@@ -20,7 +20,7 @@ onMounted(async () => { if (!checked.value) await refresh() })
 
 <template>
   <button v-if="overlayMode" type="button" class="sidebar-backdrop" :class="{ visible: drawerOpen }" aria-label="Close navigation menu" :tabindex="drawerOpen ? 0 : -1" @click="emit('close')"></button>
-  <aside id="app-sidebar" class="sidebar" :class="{ collapsed, open: drawerOpen, overlay: overlayMode }" :aria-hidden="overlayMode && !drawerOpen" :inert="overlayMode && !drawerOpen">
+  <aside id="app-sidebar" class="sidebar" :class="{ collapsed, open: drawerOpen, overlay: overlayMode }" :inert="overlayMode && !drawerOpen">
     <NuxtLink class="brand" to="/" :title="collapsed ? 'BibleConnect home' : undefined" @click="emit('close')">
       <span class="brand-mark"><AppIcon name="brand" /></span>
       <span class="brand-copy"><strong>BibleConnect</strong><small>READ · REFLECT · GROW</small></span>
@@ -37,10 +37,10 @@ onMounted(async () => { if (!checked.value) await refresh() })
         <span class="nav-icon"><AppIcon :name="link.icon" /></span><span class="nav-text">{{ link.label }}</span>
       </NuxtLink>
     </nav>
-    <NuxtLink class="profile" to="/account" :title="collapsed ? (user?.name || 'Guest reader') : undefined" @click="emit('close')">
+    <NuxtLink class="profile" to="/profile" :title="collapsed ? (user?.name || 'Guest reader') : undefined" @click="emit('close')">
       <span class="avatar">{{ user?.name?.charAt(0).toUpperCase() || 'G' }}</span>
       <span class="profile-copy"><strong>{{ user?.name || 'Guest reader' }}</strong><small>{{ user ? 'Sync is active' : 'No account needed' }}</small></span>
-      <span class="profile-action" :aria-label="user ? 'Open account' : 'Sign in'"><AppIcon :name="user ? 'user' : 'login'" /></span>
+      <span class="profile-action" aria-hidden="true"><AppIcon name="user" /></span>
     </NuxtLink>
   </aside>
 </template>

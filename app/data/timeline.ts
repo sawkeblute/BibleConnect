@@ -21,7 +21,7 @@ export const timelineEras: TimelineEra[] = [
     "id": "exodus",
     "name": "Exodus & settlement",
     "scope": "Exodus–Judges",
-    "period": "c. 13th–12th c. BCE",
+    "period": "2nd millennium BCE · debated",
     "summary": "Liberation, covenant, and a new home"
   },
   {
@@ -42,7 +42,7 @@ export const timelineEras: TimelineEra[] = [
     "id": "jesus",
     "name": "Jesus the Messiah",
     "scope": "The four Gospels",
-    "period": "c. 6 BCE–30 CE",
+    "period": "c. 6 BCE–33 CE",
     "summary": "The life and ministry of Jesus"
   },
   {
@@ -310,7 +310,7 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     "era": "jesus",
-    "date": "C. 30 CE · APPROX.",
+    "date": "30 OR 33 CE · DEBATED",
     "title": "Crucifixion and resurrection",
     "summary": "The Gospels recount Jesus’ death in Jerusalem and the disciples’ belief that he was raised.",
     "ref": "Luke 23–24; John 19–20",

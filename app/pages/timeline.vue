@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { timelineContext } from '~/data/timelineContext'
 import { bibleBooks } from '~/data/bibleBooks'
 import { timelineEras, timelineEvents, timelineStories, type TimelineEvent } from '~/data/timeline'
 
@@ -6,6 +7,11 @@ definePageMeta({ title: 'Bible timeline' })
 
 const activeEra = ref('all')
 const testament = ref<'all' | 'old' | 'new'>('all')
+const testamentOptions = [
+  { value: 'all', label: 'All Scripture' },
+  { value: 'old', label: 'Old Testament' },
+  { value: 'new', label: 'New Testament' },
+]
 const searchQuery = ref('')
 const openStories = ref<string[]>([])
 
@@ -39,6 +45,10 @@ function clearFilters() {
   searchQuery.value = ''
 }
 
+function setTestament(value: string) {
+  if (value === 'all' || value === 'old' || value === 'new') testament.value = value
+}
+
 function readerLink(event: TimelineEvent) {
   const book = bookByName.get(event.book)
   return { path: '/read', query: { book: book?.id ?? 'GEN', chapter: String(event.chapter) } }
@@ -47,175 +57,145 @@ function readerLink(event: TimelineEvent) {
 
 <template>
   <div class="timeline-page page-wrap">
-    <section class="timeline-hero surface">
-      <div class="timeline-hero-copy">
-        <div class="eyebrow">ONE STORY · MANY GENERATIONS</div>
-        <h1>The story across <em>time.</em></h1>
-        <p>Follow the Bible’s major people, covenants, kingdoms, exiles, and the early church. Open any moment for its complete story and Scripture references.</p>
-        <a class="primary-button" href="#timeline-events">Begin the journey <span>↓</span></a>
+    <section class="journey-hero surface">
+      <div class="hero-copy">
+        <div class="eyebrow">THE BIBLE TIMELINE</div>
+        <h1>Ancient world.<br><em>Enduring story.</em></h1>
+        <p>Explore the people, places, and turning points of Scripture.</p>
+        <a href="#timeline-events" class="primary-button">Explore the timeline <span aria-hidden="true">↓</span></a>
+        <div class="hero-meta"><span>{{ timelineEvents.length }} moments</span><span>7 eras</span><span>One connected story</span></div>
       </div>
-      <div class="timeline-stat" aria-label="27 timeline stories"><span>27</span><small>STORIES</small><i></i></div>
-      <p class="dating-note"><b>About the dates</b> Ancient chronology is not exact. Approximate and debated dates are clearly labelled instead of being presented as certainty.</p>
-    </section>
+      <div class="hero-art" aria-hidden="true">
+        <div class="artifact artifact-back"><TimelineLandscape era="exodus" /><span>THE JOURNEY</span></div>
+        <div class="artifact artifact-front"><TimelineLandscape era="kingdom" /><span>THE KINGDOMS</span><b>Stories that shaped generations.</b></div>
 
-    <section class="era-section" aria-labelledby="era-heading">
-      <div class="section-heading"><div><div class="eyebrow">CHOOSE AN ERA</div><h2 id="era-heading">Move through the whole story.</h2></div><span>{{ filteredEvents.length }} moments</span></div>
-      <div class="era-grid">
-        <button type="button" class="era-card surface" :class="{ selected: activeEra === 'all' }" :aria-pressed="activeEra === 'all'" @click="activeEra = 'all'">
-          <span>ALL</span><b>All eras</b><small>Follow the full story</small>
-        </button>
-        <button v-for="(era, index) in timelineEras" :key="era.id" type="button" class="era-card surface" :class="{ selected: activeEra === era.id }" :aria-pressed="activeEra === era.id" @click="activeEra = era.id">
-          <span>{{ String(index + 1).padStart(2, '0') }}</span><b>{{ era.name }}</b><small>{{ era.period }}</small>
-        </button>
       </div>
     </section>
 
-    <section id="timeline-events" class="events-section">
-      <div class="filter-bar surface">
-        <label class="timeline-search"><span aria-hidden="true">⌕</span><input v-model="searchQuery" type="search" placeholder="Search people, places, or events" aria-label="Search timeline events"></label>
-        <label class="testament-filter"><span>TESTAMENT</span><select v-model="testament" aria-label="Filter by testament"><option value="all">All Scripture</option><option value="old">Old Testament</option><option value="new">New Testament</option></select></label>
-        <button v-if="filtersActive" type="button" class="clear-filter" @click="clearFilters">Clear filters ×</button>
-        <span class="result-count">{{ filteredEvents.length }} {{ filteredEvents.length === 1 ? 'moment' : 'moments' }} along the way</span>
+    <nav class="era-navigation" aria-label="Choose a timeline era">
+      <button :class="{ selected: activeEra === 'all' }" :aria-pressed="activeEra === 'all'" @click="activeEra = 'all'">All eras <span>{{ timelineEvents.length }}</span></button>
+      <button v-for="(era, index) in timelineEras" :key="era.id" :class="{ selected: activeEra === era.id }" :aria-pressed="activeEra === era.id" @click="activeEra = era.id"><span>{{ String(index + 1).padStart(2, '0') }}</span>{{ era.name }}</button>
+    </nav>
+
+    <section id="timeline-events" aria-label="Timeline events">
+      <div class="filter-bar">
+        <label class="timeline-search"><AppIcon name="search" /><input v-model="searchQuery" type="search" placeholder="Find a person, place, or story" aria-label="Search timeline"></label>
+        <AppDropdown :model-value="testament" :options="testamentOptions" label="Filter by testament" @update:model-value="setTestament" />
+        <button v-if="filtersActive" class="clear-filter" @click="clearFilters">Reset filters</button>
+        <span class="result-count" aria-live="polite">{{ filteredEvents.length }} moments</span>
       </div>
+      <details class="date-guide"><summary>How to read this timeline</summary><p>Follow the story from top to bottom. Spacing is not proportional to elapsed years. BCE means before the Common Era; CE means Common Era; “c.” means approximately. Early narratives follow Scripture’s sequence; later dates use historical anchors where available. Artwork is symbolic, not an archaeological reconstruction.</p></details>
 
       <div v-if="filteredGroups.length" class="timeline-groups">
-        <section v-for="group in filteredGroups" :key="group.era.id" class="timeline-group">
-          <header class="group-heading">
-            <span class="group-number">{{ String(group.index + 1).padStart(2, '0') }}</span>
-            <div><span>{{ group.era.period }}</span><h2>{{ group.era.name }}</h2><p>{{ group.era.summary }}</p></div>
-            <b>{{ group.era.scope }}</b>
+        <section v-for="group in filteredGroups" :key="group.era.id" class="timeline-group" :aria-labelledby="`era-${group.era.id}`">
+          <header class="era-banner surface">
+            <TimelineLandscape :era="group.era.id" class="era-art" />
+            <div class="era-title"><span class="era-kicker">ERA {{ String(group.index + 1).padStart(2, '0') }} <i /> {{ group.era.period }}</span><h2 :id="`era-${group.era.id}`">{{ group.era.name }}</h2><p>{{ group.era.summary }}</p><span class="era-location">{{ timelineContext[group.era.id]?.place }}</span></div>
           </header>
-
-          <div class="event-track">
-            <article v-for="event in group.events" :key="event.title" class="event-row">
-              <div class="event-date">{{ event.date }}</div>
-              <div class="event-marker" aria-hidden="true"><i></i></div>
-              <div class="event-card surface" :class="{ open: openStories.includes(event.title) }">
-                <button type="button" class="event-summary" :aria-expanded="openStories.includes(event.title)" @click="toggleStory(event.title)">
-                  <span class="event-kind">{{ event.kind }}</span><b>{{ event.title }}</b><p>{{ event.summary }}</p><span class="story-action">{{ openStories.includes(event.title) ? 'Close story −' : 'Read full story +' }}</span>
-                </button>
-                <div v-if="openStories.includes(event.title)" class="event-detail">
-                  <div class="story-label">THE COMPLETE STORY · {{ event.ref }}</div>
-                  <p v-for="paragraph in timelineStories[event.title]" :key="paragraph">{{ paragraph }}</p>
-                  <footer><span>{{ event.ref }}</span><NuxtLink :to="readerLink(event)">Read the passage <span>→</span></NuxtLink></footer>
+          <div class="era-content">
+            <aside class="era-context"><span class="context-label">THE BIG PICTURE</span><h3>{{ timelineContext[group.era.id]?.anchor }}</h3><span class="scope">{{ group.era.scope }}</span><details><summary>{{ timelineContext[group.era.id]?.label }} <span aria-hidden="true">+</span></summary><p>{{ timelineContext[group.era.id]?.note }}</p><a v-if="timelineContext[group.era.id]?.source" :href="timelineContext[group.era.id]?.source" target="_blank" rel="noopener noreferrer">{{ timelineContext[group.era.id]?.sourceName }} ↗</a></details></aside>
+            <div class="event-track">
+              <article v-for="(event, eventIndex) in group.events" :key="event.title" class="event-row">
+                <span class="event-marker" aria-hidden="true">{{ String(eventIndex + 1).padStart(2, '0') }}</span>
+                <div class="event-card surface" :class="{ open: openStories.includes(event.title) }">
+                  <button class="event-summary" :aria-expanded="openStories.includes(event.title)" :aria-controls="`story-${group.era.id}-${eventIndex}`" @click="toggleStory(event.title)">
+                    <span class="event-date">{{ event.date }}</span><span class="event-title">{{ event.title }}</span><span class="event-excerpt">{{ event.summary }}</span><span class="event-bottom"><span>{{ event.ref }}</span><span class="story-action">{{ openStories.includes(event.title) ? 'Close story' : 'Explore story' }} <span aria-hidden="true">{{ openStories.includes(event.title) ? '−' : '+' }}</span></span></span>
+                  </button>
+                  <div v-if="openStories.includes(event.title)" :id="`story-${group.era.id}-${eventIndex}`" class="event-detail">
+                    <div class="story-label">{{ event.kind }}</div>
+                    <p v-for="paragraph in timelineStories[event.title]" :key="paragraph">{{ paragraph }}</p>
+                    <details class="event-context"><summary>Context for this moment</summary><p>{{ event.detail }}</p></details>
+                    <NuxtLink :to="readerLink(event)" class="passage-link">Read in the Bible <span aria-hidden="true">→</span></NuxtLink>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </div>
         </section>
       </div>
-
-      <div v-else class="empty-timeline surface"><span>⌕</span><h2>No timeline moments found.</h2><p>Try another word or clear the active filters.</p><button class="outline-button" type="button" @click="clearFilters">Show the full timeline</button></div>
+      <div v-else class="empty-timeline surface"><h2>No matching stories</h2><p>Try a different name or explore all eras.</p><button class="outline-button" @click="clearFilters">Show all moments</button></div>
+      <footer class="journey-end"><span>EVERY MOMENT IS PART OF THE STORY</span><p>Keep exploring in Scripture.</p><NuxtLink to="/read" class="outline-button">Open the Bible →</NuxtLink></footer>
     </section>
   </div>
 </template>
 
 <style scoped>
-.timeline-page { width: min(1120px, calc(100% - 72px)); }
-.timeline-hero { min-height: 330px; position: relative; overflow: hidden; display: flex; align-items: center; padding: 48px; background: radial-gradient(circle at 82% 48%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 28%), linear-gradient(120deg, var(--surface), var(--surface-2)); }
-.timeline-hero::after { position: absolute; right: -110px; top: -170px; width: 520px; height: 520px; border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); border-radius: 50%; box-shadow: 0 0 0 58px color-mix(in srgb, var(--accent) 5%, transparent), 0 0 0 116px color-mix(in srgb, var(--text) 3%, transparent); content: ''; }
-.timeline-hero-copy { position: relative; z-index: 2; max-width: 620px; }
-.timeline-hero h1 { margin-top: 14px; font-size: 45px; }
-.timeline-hero-copy > p { max-width: 540px; color: var(--muted); font-size: 15px; line-height: 1.8; }
-.timeline-hero .primary-button { margin-top: 14px; }
-.timeline-stat { position: absolute; z-index: 2; right: 105px; top: 73px; width: 120px; height: 120px; display: grid; place-items: center; align-content: center; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #ff7b8b, var(--accent) 44%, #681827); color: white; box-shadow: 0 25px 65px rgb(239 35 60 / .3); }
-.timeline-stat::after { position: absolute; inset: -29px -47px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 50%; content: ''; transform: rotate(-28deg); }
-.timeline-stat span { font: 500 39px/1 var(--serif); }
-.timeline-stat small { margin-top: 4px; font-size: 11px; letter-spacing: 1.7px; }
-.dating-note { position: absolute; z-index: 2; right: 29px; bottom: 20px; max-width: 330px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: right; }
-.dating-note b { color: var(--text); }
-.section-heading { display: flex; align-items: end; justify-content: space-between; margin: 37px 0 16px; }
-.section-heading h2 { margin: 8px 0 0; font: 500 25px var(--serif); }
-.section-heading > span { color: var(--muted); font-size: 12px; letter-spacing: 1px; }
-.era-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
-.era-card { min-height: 105px; display: grid; align-content: center; gap: 5px; padding: 14px; color: var(--muted); text-align: left; transition: .18s; }
-.era-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-.era-card.selected { border-color: var(--accent); background: var(--accent-soft); }
-.era-card > span { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 1px; }
-.era-card b { color: var(--text); font: 500 17px/1.3 var(--serif); }
-.era-card small { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
-.events-section { scroll-margin-top: 82px; }
-.filter-bar { position: sticky; z-index: 4; top: 78px; display: flex; align-items: end; gap: 10px; margin-top: 25px; padding: 12px; box-shadow: 0 12px 30px rgb(0 0 0 / .08); }
-.timeline-search { min-width: 260px; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--muted); }
-.timeline-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 13px; }
-.testament-filter { display: grid; gap: 4px; }
-.testament-filter > span { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 1px; }
-.testament-filter select { height: 44px; padding: 0 34px 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--text); font-size: 13px; }
-.clear-filter { min-height: 44px; border: 0; background: transparent; color: var(--accent); font-size: 13px; }
-.result-count { margin: 0 4px 10px auto; color: var(--muted); font-size: 12px; }
-.timeline-group { margin-top: 42px; }
-.group-heading { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-.group-number { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font: 500 15px var(--serif); }
-.group-heading div > span { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 1px; }
-.group-heading h2 { margin: 4px 0 2px; font: 500 24px var(--serif); }
-.group-heading p { margin: 0; color: var(--muted); font-size: 13px; }
-.group-heading > b { color: var(--muted); font-size: 12px; font-weight: 500; }
-.event-track { padding-top: 18px; }
-.event-row { display: grid; grid-template-columns: 165px 30px minmax(0, 1fr); align-items: start; }
-.event-date { padding: 20px 12px 0 0; color: var(--muted); font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: .65px; text-align: right; }
-.event-marker { position: relative; height: 100%; display: flex; justify-content: center; }
-.event-marker::after { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); content: ''; }
-.event-marker i { z-index: 1; width: 9px; height: 9px; margin-top: 23px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.event-card { margin-bottom: 12px; overflow: hidden; }
-.event-card.open { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
-.event-summary { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 19px 21px; border: 0; background: transparent; color: var(--text); text-align: left; }
-.event-kind { grid-column: 1; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 1px; }
-.event-summary b { grid-column: 1; margin-top: 6px; font: 500 21px var(--serif); }
-.event-summary p { grid-column: 1; max-width: 690px; margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
-.story-action { grid-column: 2; grid-row: 1 / span 3; align-self: center; padding-left: 20px; color: var(--accent); font-size: 12px; white-space: nowrap; }
-.event-detail { padding: 23px 25px 0; border-top: 1px solid var(--line); background: var(--surface-2); }
-.story-label { margin-bottom: 15px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 1.1px; }
-.event-detail > p { max-width: 780px; margin: 0 auto 16px; color: var(--text); font: 500 17px/1.8 var(--serif); }
-.event-detail footer { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding: 14px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-.event-detail footer a { color: var(--accent); font-weight: 700; }
-.empty-timeline { min-height: 270px; display: grid; place-items: center; align-content: center; margin-top: 25px; text-align: center; }
-.empty-timeline > span { color: var(--accent); font-size: 28px; }
-.empty-timeline h2 { margin: 12px 0 4px; font: 500 22px var(--serif); }
-.empty-timeline p { color: var(--muted); font-size: 14px; }
-.empty-timeline .outline-button { margin-top: 10px; }
-@media (max-width: 900px) { .timeline-stat { right: 55px; transform: scale(.82); } .timeline-hero-copy { max-width: 62%; } .era-grid { grid-template-columns: repeat(2, 1fr); } .event-row { grid-template-columns: 125px 25px minmax(0, 1fr); } }
-@media (max-width: 680px) {
-  .timeline-page { width: calc(100% - 28px); }
-  .timeline-hero { min-height: 350px; padding: 27px 22px 82px; align-items: flex-start; }
-  .timeline-hero-copy { max-width: none; }
-  .timeline-hero h1 { font-size: 36px; }
-  .timeline-stat { display: none; }
-  .dating-note { right: 20px; bottom: 18px; left: 20px; max-width: none; text-align: left; }
-  .era-grid { display: flex; overflow-x: auto; padding-bottom: 5px; scroll-snap-type: x mandatory; }
-  .era-card { min-width: 150px; scroll-snap-align: start; }
-  .filter-bar { top: 72px; flex-wrap: wrap; }
-  .timeline-search { min-width: 0; flex: 1 1 100%; }
-  .result-count { margin: 0 0 10px auto; }
-  .group-heading { grid-template-columns: 42px minmax(0, 1fr); gap: 10px; }
-  .group-heading > b { display: none; }
-  .group-number { width: 38px; height: 38px; }
-  .event-row { grid-template-columns: 19px minmax(0, 1fr); }
-  .event-date { grid-column: 2; padding: 13px 0 5px 12px; text-align: left; }
-  .event-marker { grid-column: 1; grid-row: 1 / span 2; }
-  .event-marker i { margin-top: 19px; }
-  .event-card { grid-column: 2; }
-  .event-summary { display: block; padding: 16px; }
-  .event-summary b, .event-summary p, .story-action { display: block; }
-  .story-action { margin-top: 12px; padding: 0; }
-  .event-detail { padding: 18px 16px 0; }
-  .event-detail > p { font-size: 17px; }
-}
-@media (max-width: 460px) {
-  .timeline-page { width: calc(100% - 24px); }
-  .timeline-hero { min-height: 0; padding: 24px 18px 92px; }
-  .timeline-hero h1 { font-size: 33px; }
-  .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
-  .filter-bar { align-items: stretch; gap: 8px; padding: 9px; }
-  .testament-filter { flex: 1 1 100%; }
-  .testament-filter select { width: 100%; }
-  .clear-filter { width: 100%; border: 1px solid var(--line); border-radius: 7px; }
-  .result-count { width: 100%; margin: 2px 0 0; text-align: right; }
-  .group-heading h2 { font-size: 21px; }
-  .group-heading p { line-height: 1.5; }
-  .event-summary b { font-size: 19px; }
-  .event-summary p { font-size: 14px; }
-  .event-detail { padding-inline: 14px; }
-  .event-detail > p { font-size: 16px; line-height: 1.75; }
-  .event-detail footer { align-items: flex-start; flex-direction: column; gap: 8px; }
-}
+.timeline-page { width: min(1200px, calc(100% - 64px)); }
+.journey-hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; padding: clamp(26px, 4vw, 52px); gap: 24px; overflow: hidden; background: radial-gradient(ellipse at 90% 60%, var(--accent-soft), transparent 65%), var(--surface); }
+.hero-copy h1 { font-size: clamp(36px, 4vw, 58px); line-height: 1.12; margin: 18px 0; letter-spacing: -1.7px; }
+.hero-copy > p { color: var(--muted); max-width: 350px; line-height: 1.7; font-size: 16px; }
+.hero-copy .primary-button { margin-top: 12px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 26px; color: var(--muted); font-size: 12px; }
+.hero-art { height: 310px; position: relative; perspective: 900px; }
+.artifact { position: absolute; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 25px 35px #0002; overflow: hidden; width: 78%; }
+.artifact :deep(.landscape) { height: 160px; }
+.artifact > span { display: block; margin: 16px 20px 8px; color: var(--muted); letter-spacing: 2px; font-size: 10px; }
+.artifact b { display: block; padding: 0 20px 22px; font: 500 22px/1.25 var(--serif); }
+.artifact-back { top: 0; right: 0; transform: rotate(8deg) rotateY(-12deg); }
+.artifact-front { top: 52px; left: 0; transform: rotate(-6deg) rotateY(12deg); transition: transform .35s; }
+.hero-art:hover .artifact-front { transform: rotate(-2deg) translateY(-6px); }
+.artifact-caption { position: absolute; bottom: -6px; right: 0; font-size: 9px; letter-spacing: 2px; color: var(--muted); }
+.era-navigation { display: flex; gap: 8px; overflow-x: auto; padding: 24px 0 12px; scrollbar-width: thin; }
+.era-navigation button { flex-shrink: 0; min-height: 46px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); font-size: 13px; font-weight: 600; }
+.era-navigation button span { margin-right: 6px; font-size: 11px; opacity: .7; }
+.era-navigation button.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-bright); }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+#timeline-events { scroll-margin-top: 90px; }
+.filter-bar { display: flex; align-items: center; gap: 12px; padding: 14px 0; }
+.timeline-search { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; max-width: 420px; border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; background: var(--surface); }
+.timeline-search :deep(svg) { width: 18px; flex-shrink: 0; color: var(--muted); }
+.timeline-search input { width: 100%; min-width: 0; height: 48px; border: 0; background: transparent; color: var(--text); font-size: 14px; outline: none; }
+.timeline-search:focus-within { outline: 2px solid var(--accent); }
+.filter-bar > :deep(.app-dropdown) { width: 210px; flex: 0 0 210px; }
+.result-count { margin-left: auto; white-space: nowrap; color: var(--muted); font-size: 12px; }
+.clear-filter { background: transparent; border: 0; color: var(--accent-bright); font-size: 13px; }
+.date-guide { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+summary { cursor: pointer; }
+.date-guide p { max-width: 780px; line-height: 1.8; }
+.timeline-group { margin: 0 0 48px; }
+.era-banner { position: relative; overflow: hidden; min-height: 195px; display: flex; align-items: center; }
+.era-art { position: absolute; inset: 0 0 0 35%; }
+.era-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--surface), transparent 80%); }
+.era-title { position: relative; z-index: 1; padding: 30px; max-width: 75%; }
+.era-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+.era-kicker i { height: 3px; width: 3px; background: var(--accent); border-radius: 50%; }
+.era-title h2 { font: 500 clamp(28px, 3vw, 37px)/1.2 var(--serif); margin: 12px 0 8px; }
+.era-title p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.era-location { font-size: 11px; color: var(--muted); letter-spacing: .5px; }
+.era-content { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 30px; padding-top: 26px; }
+.era-context { padding: 8px 10px 0 0; }
+.context-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); }
+.era-context h3 { font: 500 23px/1.4 var(--serif); margin: 12px 0; }
+.scope { font-size: 12px; color: var(--muted); }
+.era-context details { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.era-context summary { font-weight: 600; color: var(--text); }
+.era-context summary span { float: right; color: var(--accent-bright); }
+.era-context p { line-height: 1.8; }
+.era-context a { color: var(--accent-bright); line-height: 1.7; }
+.event-row { position: relative; padding: 0 0 16px 46px; }
+.event-row:not(:last-child)::before { content: ''; position: absolute; left: 14px; top: 30px; bottom: -16px; width: 1px; background: var(--line); }
+.event-marker { position: absolute; left: 0; top: 21px; width: 29px; height: 29px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font-size: 10px; color: var(--muted); }
+.event-card { overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.event-card:hover { border-color: var(--accent-bright); box-shadow: 0 8px 24px #00000008; }
+.event-card.open { border-color: var(--accent-bright); }
+.event-summary { display: flex; flex-direction: column; width: 100%; padding: 23px; gap: 10px; text-align: left; border: 0; background: transparent; color: var(--text); }
+.event-date { color: var(--accent-bright); font-weight: 700; font-size: 10px; letter-spacing: .8px; line-height: 1.6; }
+.event-title { font: 500 23px/1.3 var(--serif); }
+.event-excerpt { font-size: 14px; line-height: 1.65; color: var(--muted); }
+.event-bottom { width: 100%; display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 11px; color: var(--muted); }
+.story-action { color: var(--accent-bright); white-space: nowrap; font-weight: 600; }
+.story-action > span { margin-left: 8px; font-size: 16px; }
+.event-detail { border-top: 1px solid var(--line); padding: 24px; }
+.story-label { color: var(--accent-bright); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.event-detail > p { font-size: 16px; line-height: 1.85; color: var(--text); margin: 16px 0; }
+.event-context { padding: 14px; border-radius: 10px; background: var(--surface-2); font-size: 13px; color: var(--muted); line-height: 1.8; }
+.passage-link { display: flex; justify-content: space-between; color: var(--accent-bright); font-size: 14px; font-weight: 600; margin-top: 22px; }
+.empty-timeline { padding: 40px; text-align: center; }
+.journey-end { text-align: center; padding: 10px 0 35px; }
+.journey-end > span { font-size: 10px; letter-spacing: 1.5px; color: var(--muted); }
+.journey-end p { font: 500 27px var(--serif); }
+@media (max-width: 1000px) { .timeline-page { width: calc(100% - 40px); }.era-content { grid-template-columns: 185px minmax(0, 1fr); gap: 20px; }.hero-art { height: 270px; }.artifact :deep(.landscape) { height: 130px; }.artifact b { font-size: 18px; } }
+@media (max-width: 700px) { .journey-hero { grid-template-columns: 1fr; }.hero-art { display: none; }.hero-copy h1 { font-size: 40px; }.hero-copy > p { max-width: none; }.era-content { grid-template-columns: 1fr; gap: 20px; }.era-context { padding: 0 4px; }.era-context h3 { font-size: 21px; margin: 8px 0; }.era-context details { margin-top: 12px; padding-top: 12px; }.filter-bar { flex-wrap: wrap; }.timeline-search { flex-basis: 100%; max-width: none; }.filter-bar > :deep(.app-dropdown) { width: auto; flex: 1 1 180px; }.era-title { padding: 24px; max-width: 90%; }.era-art { left: 15%; opacity: .65; }.era-banner { min-height: 180px; }.event-row { padding-left: 38px; }.event-summary { padding: 18px; }.event-detail { padding: 18px; }.event-title { font-size: 22px; }.timeline-group { margin-bottom: 34px; } }
+@media (max-width: 400px) { .timeline-page { width: calc(100% - 24px); }.journey-hero { padding: 24px 20px; }.hero-copy h1 { font-size: 35px; }.event-bottom { flex-direction: column; gap: 8px; }.era-kicker { font-size: 10px; }.era-title { max-width: 100%; }.event-summary { padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; }.hero-art:hover .artifact-front { transform: rotate(-6deg) rotateY(12deg); } }
 </style>

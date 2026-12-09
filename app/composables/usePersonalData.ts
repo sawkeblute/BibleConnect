@@ -1,4 +1,5 @@
 export interface SavedVerse {
+  translation?: 'webp' | 'bsb' | 'asv'
   key: string
   bookId: string
   book: string
@@ -32,41 +33,71 @@ export interface ReadingActivity {
   readAt: string
 }
 
+export interface ScheduledReading {
+  id: string
+  title: string
+  bookId: string
+  chapter: number
+  date: string
+  completedAt: string | null
+}
+
 export interface PersonalData {
   savedVerses: SavedVerse[]
   notes: ReaderNote[]
   quizAttempts: QuizAttempt[]
   planProgress: Record<string, string[]>
   readingActivity: ReadingActivity[]
+  scheduledReadings: ScheduledReading[]
 }
 
-const emptyData = (): PersonalData => ({ savedVerses: [], notes: [], quizAttempts: [], planProgress: {}, readingActivity: [] })
-const storageKey = 'bibleconnect-personal-data-v1'
+const emptyData = (): PersonalData => ({ savedVerses: [], notes: [], quizAttempts: [], planProgress: {}, readingActivity: [], scheduledReadings: [] })
+const legacyStorageKey = 'bibleconnect-personal-data-v1'
+const guestStorageKey = 'bibleconnect-personal-data-guest-v2'
+const accountStorageKey = (userId: string) => `bibleconnect-personal-data-account-v2-${userId}`
 let syncTimer: ReturnType<typeof setTimeout> | undefined
 
 export const usePersonalData = () => {
   const data = useState<PersonalData>('personal-data', emptyData)
   const initialized = useState('personal-data-initialized', () => false)
+  const activeOwner = useState<string | null>('personal-data-owner', () => null)
 
-  const persist = () => {
-    if (!import.meta.client) return
-    localStorage.setItem(storageKey, JSON.stringify(data.value))
-    if (syncTimer) clearTimeout(syncTimer)
-    syncTimer = setTimeout(async () => {
-      const { user } = useAuth()
-      if (user.value) await $fetch('/api/user-data', { method: 'PUT', body: data.value }).catch(() => undefined)
-    }, 700)
+  const readStoredData = (key: string): PersonalData => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(key) || 'null') as Partial<PersonalData> | null
+      return stored ? { ...emptyData(), ...stored, scheduledReadings: Array.isArray(stored.scheduledReadings) ? stored.scheduledReadings : [] } : emptyData()
+    } catch {
+      return emptyData()
+    }
   }
 
   const initialize = () => {
-    if (!import.meta.client || initialized.value) return
-    try {
-      const stored = JSON.parse(localStorage.getItem(storageKey) || 'null') as Partial<PersonalData> | null
-      if (stored) data.value = { ...emptyData(), ...stored }
-    } catch {
-      data.value = emptyData()
-    }
+    if (!import.meta.client) return
+    const { user, checked } = useAuth()
+    if (!checked.value) return
+    const owner = user.value?.id ?? null
+    if (initialized.value && activeOwner.value === owner) return
+    if (syncTimer) clearTimeout(syncTimer)
+
+    const key = owner ? accountStorageKey(owner) : guestStorageKey
+    const legacy = localStorage.getItem(legacyStorageKey)
+    if (legacy && !localStorage.getItem(key)) localStorage.setItem(key, legacy)
+    if (legacy) localStorage.removeItem(legacyStorageKey)
+
+    data.value = readStoredData(key)
+    activeOwner.value = owner
     initialized.value = true
+  }
+
+  const persist = () => {
+    if (!import.meta.client) return
+    const owner = activeOwner.value
+    localStorage.setItem(owner ? accountStorageKey(owner) : guestStorageKey, JSON.stringify(data.value))
+    if (syncTimer) clearTimeout(syncTimer)
+    if (owner) syncTimer = setTimeout(async () => {
+      const { user } = useAuth()
+      if (user.value?.id === owner) await $fetch('/api/user-data', { method: 'PUT', body: data.value }).catch(() => undefined)
+    }, 700)
   }
 
   const isVerseSaved = (key: string) => data.value.savedVerses.some(verse => verse.key === key)
@@ -101,6 +132,23 @@ export const usePersonalData = () => {
     data.value.planProgress[planId] = []
     persist()
   }
+  const addScheduledReading = (entry: Omit<ScheduledReading, 'id' | 'completedAt'>) => {
+    data.value.scheduledReadings.push({ ...entry, id: crypto.randomUUID(), completedAt: null })
+    persist()
+  }
+  const toggleScheduledReading = (id: string) => {
+    data.value.scheduledReadings = data.value.scheduledReadings.map(entry => entry.id === id ? { ...entry, completedAt: entry.completedAt ? null : new Date().toISOString() } : entry)
+    persist()
+  }
+  const rescheduleReading = (id: string, date: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return
+    data.value.scheduledReadings = data.value.scheduledReadings.map(entry => entry.id === id ? { ...entry, date } : entry)
+    persist()
+  }
+  const removeScheduledReading = (id: string) => {
+    data.value.scheduledReadings = data.value.scheduledReadings.filter(entry => entry.id !== id)
+    persist()
+  }
   const recordReading = (bookId: string, book: string, chapter: number) => {
     const today = new Date().toISOString().slice(0, 10)
     const id = `${today}-${bookId}-${chapter}`
@@ -118,14 +166,16 @@ export const usePersonalData = () => {
   const clearData = () => {
     if (syncTimer) clearTimeout(syncTimer)
     data.value = emptyData()
-    if (import.meta.client) localStorage.removeItem(storageKey)
+    if (import.meta.client) localStorage.removeItem(activeOwner.value ? accountStorageKey(activeOwner.value) : guestStorageKey)
   }
 
   const syncNow = async () => {
     if (syncTimer) clearTimeout(syncTimer)
-    if (import.meta.client) localStorage.setItem(storageKey, JSON.stringify(data.value))
+    const { user } = useAuth()
+    if (!user.value || activeOwner.value !== user.value.id) return
+    if (import.meta.client) localStorage.setItem(accountStorageKey(user.value.id), JSON.stringify(data.value))
     await $fetch('/api/user-data', { method: 'PUT', body: data.value })
   }
 
-  return { data, initialize, isVerseSaved, toggleSavedVerse, removeSavedVerse, addNote, removeNote, recordQuiz, togglePlanDay, resetPlan, recordReading, replaceData, clearData, syncNow }
+  return { data, initialize, isVerseSaved, toggleSavedVerse, removeSavedVerse, addNote, removeNote, recordQuiz, togglePlanDay, resetPlan, addScheduledReading, toggleScheduledReading, rescheduleReading, removeScheduledReading, recordReading, replaceData, clearData, syncNow }
 }

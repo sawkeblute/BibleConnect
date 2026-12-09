@@ -76,8 +76,17 @@ export default defineEventHandler(async (event) => {
   if (!book) throw createError({ statusCode: 400, statusMessage: 'Choose a valid Bible book.' })
   let bookData: BibleBookData
   try {
-    const passagePath = join(process.cwd(), 'public', 'data', 'webp', `${book.id}.json`)
-    bookData = JSON.parse(await readFile(passagePath, 'utf8')) as BibleBookData
+    const relativePath = join('data', 'webp', `${book.id}.json`)
+    const candidates = [
+      join(process.cwd(), 'public', relativePath),
+      join(process.cwd(), '.output', 'public', relativePath),
+    ]
+    let passageText: string | undefined
+    for (const candidate of candidates) {
+      try { passageText = await readFile(candidate, 'utf8'); break } catch { /* Try the next deployment layout. */ }
+    }
+    if (!passageText) throw new Error('Missing bundled passage')
+    bookData = JSON.parse(passageText) as BibleBookData
   } catch {
     throw createError({ statusCode: 500, statusMessage: 'The selected Bible passage data could not be loaded.' })
   }
@@ -107,9 +116,7 @@ Rules:
 
 SUPPLIED PASSAGES:${passages}`
 
-  let response: GeminiResponse
-  try {
-    response = await $fetch<GeminiResponse>(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(String(config.geminiModel))}:generateContent`, {
+  const requestQuiz = () => $fetch<GeminiResponse>(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(String(config.geminiModel))}:generateContent`, {
       method: 'POST',
       headers: { 'x-goog-api-key': String(config.geminiApiKey) },
       signal: AbortSignal.timeout(35_000),
@@ -142,13 +149,29 @@ SUPPLIED PASSAGES:${passages}`
         }
       }
     })
-  } catch (error: any) {
-    const status = Number(error?.statusCode || error?.response?.status || 0)
-    if (status === 429) throw createError({ statusCode: 429, statusMessage: 'The free Gemini quota is temporarily busy or exhausted. Please try again later.' })
-    throw createError({ statusCode: 502, statusMessage: 'Gemini could not create a quiz right now. Please try again later.' })
+
+  let response: GeminiResponse | undefined
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      response = await requestQuiz()
+      break
+    } catch (error: any) {
+      const status = Number(error?.statusCode || error?.response?.status || 0)
+      console.error('[quiz] Gemini request failed', { status, message: error?.data?.error?.message || error?.message || 'Unknown error' })
+      if (status === 503 && attempt === 0) {
+        await new Promise(resolve => setTimeout(resolve, 1200))
+        continue
+      }
+      if (status === 503) throw createError({ statusCode: 503, statusMessage: 'Gemini is busy right now. Please try generating your quiz again in a minute.' })
+      if (status === 429) throw createError({ statusCode: 429, statusMessage: 'The free Gemini quota is temporarily busy or exhausted. Please try again later.' })
+      if (status === 401 || status === 403) throw createError({ statusCode: 503, statusMessage: 'Gemini rejected the configured API key. Check your GEMINI_API_KEY setting.' })
+      if (status === 404) throw createError({ statusCode: 503, statusMessage: 'The configured Gemini model is unavailable. Check your GEMINI_MODEL setting.' })
+      if (!status) throw createError({ statusCode: 503, statusMessage: 'The app server could not reach Gemini. Check its internet connection and try again.' })
+      throw createError({ statusCode: 502, statusMessage: 'Gemini could not create a quiz right now. Please try again later.' })
+    }
   }
 
-  const text = response.candidates?.[0]?.content?.parts?.map(part => part.text ?? '').join('').trim()
+  const text = response?.candidates?.[0]?.content?.parts?.map(part => part.text ?? '').join('').trim()
   if (!text) throw createError({ statusCode: 502, statusMessage: 'Gemini returned an empty quiz. Please try again.' })
 
   let parsed: unknown
