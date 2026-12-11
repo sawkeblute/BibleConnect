@@ -6,6 +6,7 @@ definePageMeta({ title: 'Quizzes' })
 const { initialize, recordQuiz } = usePersonalData()
 const activeQuiz = ref<BibleQuiz | null>(null)
 const questionIndex = ref(0)
+const pendingAnswer = ref<number | null>(null)
 const selectedAnswer = ref<number | null>(null)
 const score = ref(0)
 const complete = ref(false)
@@ -35,8 +36,14 @@ const gradeLetter = computed(() => {
   return 'F'
 })
 
-function startQuiz(quiz: BibleQuiz) { activeQuiz.value = quiz; questionIndex.value = 0; selectedAnswer.value = null; score.value = 0; complete.value = false; answerIndexes.value = [] }
-function chooseAnswer(index: number) { if (selectedAnswer.value !== null || !currentQuestion.value) return; selectedAnswer.value = index; answerIndexes.value[questionIndex.value] = index; if (index === currentQuestion.value.correct) score.value += 1 }
+function startQuiz(quiz: BibleQuiz) { activeQuiz.value = quiz; questionIndex.value = 0; pendingAnswer.value = null; selectedAnswer.value = null; score.value = 0; complete.value = false; answerIndexes.value = [] }
+function chooseAnswer(index: number) { if (selectedAnswer.value !== null || !currentQuestion.value) return; pendingAnswer.value = index }
+function confirmAnswer() {
+  if (pendingAnswer.value === null || selectedAnswer.value !== null || !currentQuestion.value) return
+  selectedAnswer.value = pendingAnswer.value
+  answerIndexes.value[questionIndex.value] = pendingAnswer.value
+  if (pendingAnswer.value === currentQuestion.value.correct) score.value += 1
+}
 function getSelectedAnswerText(questionIndex: number) {
   const answerIndex = answerIndexes.value[questionIndex]
   return answerIndex !== null && answerIndex !== undefined
@@ -44,8 +51,8 @@ function getSelectedAnswerText(questionIndex: number) {
     : 'Not answered'
 }
 function nextQuestion() {
-  if (!activeQuiz.value) return
-  if (questionIndex.value < activeQuiz.value.questions.length - 1) { questionIndex.value += 1; selectedAnswer.value = null; return }
+  if (!activeQuiz.value || selectedAnswer.value === null) return
+  if (questionIndex.value < activeQuiz.value.questions.length - 1) { questionIndex.value += 1; pendingAnswer.value = null; selectedAnswer.value = null; return }
   complete.value = true
   recordQuiz({ quizId: activeQuiz.value.id, title: activeQuiz.value.title, score: score.value, total: activeQuiz.value.questions.length })
 }
@@ -93,7 +100,8 @@ onMounted(initialize)
       <header><button type="button" aria-label="Close quiz" @click="closeQuiz">×</button><div><span>{{ complete ? 'QUIZ COMPLETE' : `QUESTION ${questionIndex + 1} OF ${activeQuiz.questions.length}` }}</span><div class="progress"><i :style="{ width: `${complete ? 100 : ((questionIndex + 1) / activeQuiz.questions.length) * 100}%` }"></i></div></div><small>{{ activeQuiz.title }}</small></header>
       <div v-if="!complete && currentQuestion" class="question-panel">
         <h2>{{ currentQuestion.question }}</h2>
-        <div class="answer-grid"><button v-for="(answer, index) in currentQuestion.answers" :key="answer" type="button" :class="{ correct: selectedAnswer !== null && index === currentQuestion.correct, incorrect: selectedAnswer === index && index !== currentQuestion.correct }" :disabled="selectedAnswer !== null" @click="chooseAnswer(index)"><span>{{ String.fromCharCode(65 + index) }}</span>{{ answer }}</button></div>
+        <div class="answer-grid"><button v-for="(answer, index) in currentQuestion.answers" :key="answer" type="button" :aria-pressed="selectedAnswer === null && pendingAnswer === index" :class="{ chosen: selectedAnswer === null && pendingAnswer === index, correct: selectedAnswer !== null && index === currentQuestion.correct, incorrect: selectedAnswer === index && index !== currentQuestion.correct }" :disabled="selectedAnswer !== null" @click="chooseAnswer(index)"><span>{{ String.fromCharCode(65 + index) }}</span>{{ answer }}</button></div>
+        <div v-if="selectedAnswer === null" class="answer-action"><p>Choose an answer, then confirm it. You can change your choice first.</p><button class="primary-button confirm-answer" type="button" :disabled="pendingAnswer === null" @click="confirmAnswer">Confirm answer →</button></div>
         <div v-if="selectedAnswer !== null" class="explanation"><b>{{ selectedAnswer === currentQuestion.correct ? 'Correct.' : 'Not quite.' }}</b><p>{{ currentQuestion.explanation }}</p><span>{{ currentQuestion.reference }}</span></div>
         <button v-if="selectedAnswer !== null" class="primary-button next" type="button" @click="nextQuestion">{{ questionIndex === activeQuiz.questions.length - 1 ? 'See result' : 'Next question' }} →</button>
       </div>
@@ -182,6 +190,12 @@ onMounted(initialize)
 .answer-grid button { min-height: 70px; border-radius: 10px; font-size: 15px; line-height: 1.4; transition: border-color .18s, background .18s, transform .18s; }
 .answer-grid button:not(:disabled):hover { transform: translateY(-2px); }
 .answer-grid button span { width: 32px; height: 32px; flex: 0 0 auto; font-weight: 800; }
+.answer-grid button.chosen { border-color: var(--accent); background: var(--accent-soft); color: var(--text); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent); }
+.answer-grid button.chosen span { background: var(--accent); color: #fff; }
+.answer-action { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
+.answer-action p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.confirm-answer { flex: 0 0 auto; min-height: 46px; }
+.confirm-answer:disabled { cursor: not-allowed; opacity: .48; box-shadow: none; }
 .explanation { border-radius: 0 9px 9px 0; }
 @media (max-width: 750px) { .quiz-page { width: calc(100% - 30px); } }
 @media (max-width: 520px) {
@@ -202,6 +216,8 @@ onMounted(initialize)
   .question-panel { padding: 30px 17px; }
   .question-panel h2 { font-size: 24px; }
   .answer-grid button { min-height: 60px; }
+  .answer-action { align-items: stretch; flex-direction: column; gap: 12px; }
+  .confirm-answer { width: 100%; }
 }
 @media (max-width: 380px) {
   .quiz-page { width: calc(100% - 24px); }
