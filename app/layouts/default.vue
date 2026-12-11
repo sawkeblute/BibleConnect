@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
 @media (max-width: 850px) {
   .main-area { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   .mobile-nav { position: fixed; z-index: 20; inset: auto 12px max(10px, env(safe-area-inset-bottom)); height: 62px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 5px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 14px 40px rgb(0 0 0 / .25); }
-  .mobile-nav a, .mobile-nav button { min-width: 0; display: grid; place-items: center; align-content: center; gap: 3px; padding: 0 2px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; }
+  .mobile-nav a, .mobile-nav button { min-width: 0; display: grid; place-items: center; align-content: center; gap: 3px; padding: 0 2px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 19px; line-height: 1; }
   .mobile-nav span { font-size: 12px; font-weight: 700; letter-spacing: .5px; }
   .mobile-nav a.router-link-active, .mobile-nav button.active { background: var(--accent-soft); color: var(--accent-bright); }
   .mobile-nav a:hover, .mobile-nav button:hover { background: var(--surface-3); color: var(--text); }

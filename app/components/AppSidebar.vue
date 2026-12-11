@@ -61,9 +61,8 @@ nav { display: grid; gap: 3px; }
 nav a { min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; color: var(--muted); font-size: 14px; transition: .2s; }
 nav a:hover { background: var(--surface-3); color: var(--text); transform: translateX(2px); }
 nav a.active { background: var(--accent-soft); color: var(--accent-bright); font-weight: 600; }
-.nav-icon { width: 30px; height: 30px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--text); font-size: 20px; transition: background .2s, color .2s, border-color .2s; }
-nav a:hover .nav-icon { border-color: color-mix(in srgb, var(--accent) 38%, var(--line)); color: var(--accent-bright); }
-.active .nav-icon { border-color: color-mix(in srgb, var(--accent) 34%, transparent); background: var(--accent-soft); color: var(--accent-bright); }
+.nav-icon { width: 20px; display: grid; flex: 0 0 auto; place-items: center; color: var(--muted); font-size: 19px; }
+.active .nav-icon { color: var(--accent); }
 .profile { display: flex; align-items: center; gap: 9px; margin-top: auto; padding: 14px 5px 2px; border-top: 1px solid var(--line); }
 .avatar { width: 34px; height: 34px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #dfe5eb; color: #111217; font-size: 14px; font-weight: 700; }
 .profile-copy { min-width: 0; flex: 1; }
@@ -75,7 +74,7 @@ nav a:hover .nav-icon { border-color: color-mix(in srgb, var(--accent) 38%, var(
 .sidebar.collapsed .brand-copy, .sidebar.collapsed .nav-text, .sidebar.collapsed .profile-copy, .sidebar.collapsed .nav-label, .sidebar.collapsed .profile-action { width: 0; opacity: 0; overflow: hidden; pointer-events: none; }
 .sidebar.collapsed nav a { justify-content: center; gap: 0; padding-inline: 0; }
 .sidebar.collapsed nav a:hover { transform: none; }
-.sidebar.collapsed .nav-icon { width: 34px; height: 34px; font-size: 22px; }
+.sidebar.collapsed .nav-icon { width: 32px; font-size: 21px; }
 .sidebar.collapsed .profile { width: 100%; justify-content: center; gap: 0; padding-inline: 0; }
 .sidebar.collapsed:not(.overlay) .brand-copy, .sidebar.collapsed:not(.overlay) .nav-text, .sidebar.collapsed:not(.overlay) .profile-copy, .sidebar.collapsed:not(.overlay) .nav-label, .sidebar.collapsed:not(.overlay) .profile-action { display: none; }
 .sidebar.collapsed:not(.overlay) .learn-label + nav { margin-top: 14px; }
@@ -85,7 +84,7 @@ nav a:hover .nav-icon { border-color: color-mix(in srgb, var(--accent) 38%, var(
 .sidebar.overlay.collapsed .brand { justify-content: flex-start; gap: 11px; padding-inline: 9px; }
 .sidebar.overlay.collapsed .brand-copy, .sidebar.overlay.collapsed .nav-text, .sidebar.overlay.collapsed .profile-copy, .sidebar.overlay.collapsed .nav-label, .sidebar.overlay.collapsed .profile-action { width: auto; opacity: 1; overflow: visible; pointer-events: auto; }
 .sidebar.overlay.collapsed nav a { justify-content: flex-start; gap: 12px; padding-inline: 12px; }
-.sidebar.overlay.collapsed .nav-icon { width: 30px; height: 30px; font-size: 20px; }
+.sidebar.overlay.collapsed .nav-icon { width: 18px; }
 .sidebar.overlay.collapsed .profile { justify-content: flex-start; gap: 9px; padding-inline: 5px; }
 @media (max-width: 850px) {
   .sidebar { width: min(300px, calc(100vw - 48px)); padding: 24px 17px 18px; box-shadow: 18px 0 55px rgb(0 0 0 / .28); transform: translateX(-105%); }
@@ -94,7 +93,7 @@ nav a:hover .nav-icon { border-color: color-mix(in srgb, var(--accent) 38%, var(
   .sidebar.collapsed .brand { justify-content: flex-start; gap: 11px; padding-inline: 9px; }
   .sidebar.collapsed .brand-copy, .sidebar.collapsed .nav-text, .sidebar.collapsed .profile-copy, .sidebar.collapsed .nav-label, .sidebar.collapsed .profile-action { width: auto; opacity: 1; overflow: visible; pointer-events: auto; }
   .sidebar.collapsed nav a { justify-content: flex-start; gap: 12px; padding-inline: 12px; }
-  .sidebar.collapsed .nav-icon { width: 30px; height: 30px; font-size: 20px; }
+  .sidebar.collapsed .nav-icon { width: 18px; }
   .sidebar.collapsed .profile { justify-content: flex-start; gap: 9px; padding-inline: 5px; }
 }
 </style>

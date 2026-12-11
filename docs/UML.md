@@ -243,4 +243,37 @@ flowchart TB
   QuizAPI --> Bible & Gemini
 ```
 
+## 6. Entity relationship diagram
+
+These are the three tables in the account database. A user can have multiple sign-in sessions and up to one personal-data record. Deleting a user also deletes their sessions and personal data. The `payload` column stores saved verses, notes, reading activity, study plans, and quiz attempts as JSON; those items are not separate database tables. Guest data stays in browser storage.
+
+```mermaid
+erDiagram
+  USERS ||--o{ SESSIONS : has
+  USERS ||--o| USER_DATA : stores
+
+  USERS {
+    string id PK
+    string email UK
+    string name
+    string password_hash
+    string role
+    string created_at
+  }
+
+  SESSIONS {
+    string id PK
+    string user_id FK
+    string token_hash UK
+    string expires_at
+    string created_at
+  }
+
+  USER_DATA {
+    string user_id PK, FK
+    string payload
+    string updated_at
+  }
+```
+
 **Scope note:** The database has a `role` field, but the app currently has no admin dashboard. Discover search and AI quizzes use WEBP; the reader supports WEBP, BSB, and ASV.
